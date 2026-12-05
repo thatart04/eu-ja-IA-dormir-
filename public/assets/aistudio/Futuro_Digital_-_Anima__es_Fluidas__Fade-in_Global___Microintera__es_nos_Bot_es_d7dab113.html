@@ -1,0 +1,2488 @@
+<!DOCTYPE html><html class="scroll-smooth dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>Futuro Digital • O futuro é de quem cria. • Agentes de Inteligência Artificial</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "var(--surface)",
+            "background": "var(--background)",
+            "primary": "var(--primary)",
+            "primary-container": "#582c83",
+            "purple-ultra": "#930aee",
+            "purple-deep": "var(--purple-deep)",
+            "primary-fixed": "var(--primary-fixed)",
+            "primary-fixed-dim": "var(--primary-fixed-dim)",
+            "secondary": "var(--secondary)",
+            "orange-brand": "#ff853e",
+            "orange-deep": "#d04400",
+            "secondary-container": "var(--secondary-container)",
+            "secondary-fixed": "var(--secondary-fixed)",
+            "secondary-fixed-dim": "#ffb59c",
+            "tertiary": "var(--tertiary)",
+            "tertiary-container": "#004959",
+            "cyan-glow": "#00b4d8",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-dim": "var(--surface-dim)",
+            "surface-bright": "var(--surface-bright)",
+            "surface-container-lowest": "var(--surface-container-lowest)",
+            "surface-container-low": "var(--surface-container-low)",
+            "surface-container": "var(--surface-container)",
+            "surface-container-high": "var(--surface-container-high)",
+            "surface-container-highest": "var(--surface-container-highest)",
+            "on-surface": "var(--on-surface)",
+            "on-surface-variant": "var(--on-surface-variant)",
+            "outline": "var(--outline)",
+            "outline-variant": "var(--outline-variant)"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "headline-xl": ["Space Grotesk", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "headline-sm": ["Space Grotesk", "sans-serif"],
+            "label-lg": ["Space Grotesk", "sans-serif"],
+            "label-md": ["Space Grotesk", "sans-serif"],
+            "label-sm": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style id="custom-animations">
+    :root {
+      --surface: #fef7ff;
+      --background: #fef7ff;
+      --primary: #40106b;
+      --purple-deep: #582c83;
+      --primary-fixed: #f0dbff;
+      --primary-fixed-dim: #ddb8ff;
+      --secondary: #fd6912;
+      --secondary-container: #a63500;
+      --secondary-fixed: #ffdbcf;
+      --tertiary: #00313d;
+      --surface-dim: #e1d6ef;
+      --surface-bright: #fef7ff;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #f9f1ff;
+      --surface-container: #f4eaff;
+      --surface-container-high: #efe4fd;
+      --surface-container-highest: #e9def8;
+      --on-surface: #1e182a;
+      --on-surface-variant: #4b4450;
+      --outline: #7d7481;
+      --outline-variant: #cec3d2;
+    }
+
+    html.dark {
+      --surface: #0b0614;
+      --background: #0b0614;
+      --primary: #eedbff;
+      --purple-deep: #c084fc;
+      --primary-fixed: #2b1348;
+      --primary-fixed-dim: #3d1c63;
+      --secondary: #ff7b2e;
+      --secondary-container: #ffb59c;
+      --secondary-fixed: #3d1807;
+      --tertiary: #4cd6fb;
+      --surface-dim: #07040d;
+      --surface-bright: #160e26;
+      --surface-container-lowest: #160e26;
+      --surface-container-low: #110a1e;
+      --surface-container: #1b112e;
+      --surface-container-high: #23163b;
+      --surface-container-highest: #2e1d4d;
+      --on-surface: #f5eeff;
+      --on-surface-variant: #c4b5d6;
+      --outline: #8d7ca3;
+      --outline-variant: #3b2a57;
+    }
+
+    html.dark .bg-primary {
+      background-color: #6b21a8 !important;
+      color: #ffffff !important;
+    }
+    html.dark .bg-primary\/10 {
+      background-color: rgba(168, 85, 247, 0.16) !important;
+    }
+    html.dark .bg-surface\/90 {
+      background-color: rgba(11, 6, 20, 0.88) !important;
+    }
+
+    .fd-logo-adaptive {
+      transition: filter 0.3s ease;
+    }
+    html.dark .fd-logo-adaptive {
+      filter: invert(1) hue-rotate(180deg) saturate(1.25) brightness(1.08);
+    }
+
+    @keyframes bgRobotFloatA {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-3deg); }
+      25% { transform: translate3d(65px, -28px, 0) rotate(3.5deg); }
+      50% { transform: translate3d(95px, 26px, 0) rotate(-2deg); }
+      75% { transform: translate3d(28px, 46px, 0) rotate(4deg); }
+    }
+    @keyframes bgRobotFloatB {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(3deg); }
+      25% { transform: translate3d(-65px, -30px, 0) rotate(-3.5deg); }
+      50% { transform: translate3d(-95px, 24px, 0) rotate(2.5deg); }
+      75% { transform: translate3d(-32px, -44px, 0) rotate(-4deg); }
+    }
+    @keyframes bgRobotRoamC {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-2deg); }
+      33% { transform: translate3d(80px, 38px, 0) rotate(4deg); }
+      66% { transform: translate3d(-45px, 22px, 0) rotate(-3.5deg); }
+    }
+    @keyframes bgRobotRoamD {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(2deg); }
+      33% { transform: translate3d(-75px, -38px, 0) rotate(-4deg); }
+      66% { transform: translate3d(48px, -22px, 0) rotate(3.5deg); }
+    }
+    .animate-bg-robot-a {
+      animation: bgRobotFloatA 18s ease-in-out infinite;
+      will-change: transform;
+    }
+    .animate-bg-robot-b {
+      animation: bgRobotFloatB 21s ease-in-out infinite;
+      will-change: transform;
+    }
+    .animate-bg-robot-c {
+      animation: bgRobotRoamC 20s ease-in-out infinite;
+      will-change: transform;
+    }
+    .animate-bg-robot-d {
+      animation: bgRobotRoamD 23s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Welcome Intro Robot Wave & Splash Transition */
+    @keyframes robotWaveArm {
+      0%   { transform: rotate(0deg); }
+      15%  { transform: rotate(-22deg); }
+      30%  { transform: rotate(8deg); }
+      45%  { transform: rotate(-20deg); }
+      60%  { transform: rotate(6deg); }
+      78%  { transform: rotate(-12deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes robotGentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes welcomePopIn {
+      0% { opacity: 1; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-robot-wave {
+      transform-origin: 81px 70px;
+      animation: robotWaveArm 1.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+    }
+    .animate-robot-bob {
+      animation: robotGentleBob 3.2s ease-in-out infinite;
+      will-change: transform;
+    }
+    .animate-welcome-pop {
+      animation: welcomePopIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #welcome-intro-overlay {
+      background-color: rgba(254, 247, 255, 0.97);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html.dark #welcome-intro-overlay {
+      background-color: rgba(11, 6, 20, 0.97);
+    }
+    #welcome-intro-overlay.intro-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      body {
+        overscroll-behavior-y: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Silky Entrance and Page Panels */
+    @keyframes panelFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter-animation {
+      animation: panelFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 80ms; }
+    .delay-200 { transition-delay: 160ms; }
+    .delay-300 { transition-delay: 240ms; }
+    .delay-400 { transition-delay: 320ms; }
+
+    /* Button Hover & Active/Click Animations */
+    .btn-glow-orange {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, box-shadow;
+    }
+    .btn-glow-orange:hover {
+      transform: translateY(-2.5px);
+      box-shadow: 0 14px 28px -4px rgba(253, 105, 18, 0.45), 0 0 18px rgba(255, 133, 62, 0.35);
+    }
+    .btn-glow-orange:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 4px 12px -2px rgba(253, 105, 18, 0.3);
+    }
+
+    .btn-glow-purple {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, box-shadow;
+    }
+    .btn-glow-purple:hover {
+      transform: translateY(-2.5px);
+      box-shadow: 0 14px 28px -4px rgba(88, 44, 131, 0.4), 0 0 18px rgba(147, 10, 238, 0.3);
+    }
+    .btn-glow-purple:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 4px 12px -2px rgba(88, 44, 131, 0.3);
+    }
+
+    /* Tactile Interactive Cards */
+    .interactive-card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+      will-change: transform, box-shadow;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(147, 10, 238, 0.32);
+      box-shadow: 0 16px 32px -6px rgba(64, 16, 107, 0.12), 0 6px 16px rgba(253, 105, 18, 0.06);
+    }
+
+    .interactive-card-orange:hover {
+      transform: translateY(-4px);
+      border-color: rgba(253, 105, 18, 0.45) !important;
+      box-shadow: 0 16px 32px -6px rgba(253, 105, 18, 0.18), 0 6px 16px rgba(88, 44, 131, 0.08) !important;
+    }
+
+    .faq-item {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-item:hover {
+      border-color: rgba(147, 10, 238, 0.25);
+      box-shadow: 0 8px 20px -4px rgba(88, 44, 131, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .faq-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+    }
+    .faq-content.open {
+      max-height: 400px;
+      opacity: 1;
+      padding-top: 0.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    /* Robot/Drone Hardware Acceleration & Seamless Continuous Patrol Keyframes */
+    .drone-hardware-accel {
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
+      contain: layout paint;
+      perspective: 1000px;
+    }
+
+    .robot-divider-band {
+      overflow: hidden;
+      max-width: 100%;
+      contain: paint;
+      pointer-events: none;
+    }
+
+    /* Smooth looping sinusoidal patrol: safe horizontal translation without abrupt snap or flip jitter */
+    @keyframes smoothPatrolA {
+      0% {
+        transform: translate3d(-105px, 0px, 0) rotate(-2.2deg);
+      }
+      25% {
+        transform: translate3d(0px, -9px, 0) rotate(0.8deg);
+      }
+      50% {
+        transform: translate3d(105px, -2px, 0) rotate(2.4deg);
+      }
+      75% {
+        transform: translate3d(0px, 8px, 0) rotate(-1deg);
+      }
+      100% {
+        transform: translate3d(-105px, 0px, 0) rotate(-2.2deg);
+      }
+    }
+
+    @keyframes smoothPatrolB {
+      0% {
+        transform: translate3d(110px, 0px, 0) rotate(2deg);
+      }
+      25% {
+        transform: translate3d(0px, 9px, 0) rotate(-1deg);
+      }
+      50% {
+        transform: translate3d(-110px, -2px, 0) rotate(-2.2deg);
+      }
+      75% {
+        transform: translate3d(0px, -7px, 0) rotate(1.2deg);
+      }
+      100% {
+        transform: translate3d(110px, 0px, 0) rotate(2deg);
+      }
+    }
+
+    @keyframes smoothPatrolC {
+      0% {
+        transform: translate3d(-95px, 2px, 0) rotate(-1.8deg);
+      }
+      25% {
+        transform: translate3d(0px, -8px, 0) rotate(1deg);
+      }
+      50% {
+        transform: translate3d(95px, 0px, 0) rotate(2deg);
+      }
+      75% {
+        transform: translate3d(0px, 7px, 0) rotate(-0.8deg);
+      }
+      100% {
+        transform: translate3d(-95px, 2px, 0) rotate(-1.8deg);
+      }
+    }
+
+    @keyframes smoothPatrolD {
+      0% {
+        transform: translate3d(100px, -2px, 0) rotate(2.2deg);
+      }
+      25% {
+        transform: translate3d(0px, 8px, 0) rotate(-0.6deg);
+      }
+      50% {
+        transform: translate3d(-100px, 2px, 0) rotate(-2deg);
+      }
+      75% {
+        transform: translate3d(0px, -8px, 0) rotate(1deg);
+      }
+      100% {
+        transform: translate3d(100px, -2px, 0) rotate(2.2deg);
+      }
+    }
+
+    .animate-drone-patrol-a {
+      animation: smoothPatrolA 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    .animate-drone-patrol-b {
+      animation: smoothPatrolB 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    .animate-drone-patrol-c {
+      animation: smoothPatrolC 9.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    .animate-drone-patrol-d {
+      animation: smoothPatrolD 10.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    @keyframes codeCapsuleGlow {
+      0%, 100% {
+        box-shadow: 0 8px 24px -4px rgba(253, 105, 18, 0.35), 0 0 16px rgba(0, 180, 216, 0.25);
+        transform: translate3d(0, 0px, 0);
+      }
+      50% {
+        box-shadow: 0 14px 28px -4px rgba(147, 10, 238, 0.4), 0 0 20px rgba(253, 105, 18, 0.35);
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+
+    @keyframes particleDrift {
+      0% {
+        opacity: 0.2;
+        transform: translate3d(0, 0, 0) scale(0.85);
+      }
+      50% {
+        opacity: 0.95;
+        transform: translate3d(0, -10px, 0) scale(1.1);
+      }
+      100% {
+        opacity: 0.2;
+        transform: translate3d(0, -20px, 0) scale(0.85);
+      }
+    }
+
+    @keyframes scanBeam {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scaleY(0.75) rotate(12deg);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scaleY(1.2) rotate(26deg);
+      }
+    }
+
+    @keyframes badgeFloatTask {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate3d(0, -3px, 0);
+        opacity: 1;
+      }
+    }
+
+    .animate-code-capsule {
+      animation: codeCapsuleGlow 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform, box-shadow;
+    }
+    .animate-particle-drift {
+      animation: particleDrift 3.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .animate-scan-beam {
+      animation: scanBeam 3.8s ease-in-out infinite;
+      transform-origin: top center;
+      will-change: transform, opacity;
+    }
+    .animate-badge-task {
+      animation: badgeFloatTask 4.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .terminal-glow {
+      box-shadow: 0 0 25px rgba(0, 180, 216, 0.18), inset 0 0 20px rgba(88, 44, 131, 0.15);
+      transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    }
+    .terminal-glow:hover {
+      box-shadow: 0 0 35px rgba(0, 180, 216, 0.28), inset 0 0 24px rgba(147, 10, 238, 0.25);
+      border-color: rgba(0, 180, 216, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item, .interactive-card, .btn-glow-orange, .btn-glow-purple, .faq-content, .faq-item,
+      .animate-drone-patrol-a, .animate-drone-patrol-b, .animate-drone-patrol-c, .animate-drone-patrol-d,
+      .animate-scan-beam, .animate-badge-task, .animate-code-capsule, .animate-particle-drift,
+      .page-enter-animation {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen selection:bg-secondary-fixed selection:text-secondary-container relative overflow-x-hidden">
+<!-- ANIMAÇÃO DE ABERTURA: ROBÔ ACENANDO E BOAS-VINDAS -->
+<div aria-live="polite" class="fixed inset-0 z-[100] bg-surface/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 text-center select-none" id="welcome-intro-overlay" role="dialog">
+  <div class="animate-welcome-pop flex flex-col items-center max-w-md w-full">
+    <!-- Balão de Boas-Vindas -->
+    <div class="mb-4 px-5 py-3 rounded-2xl bg-surface-container-highest border border-cyan-glow/50 shadow-xl flex items-center gap-2.5 max-w-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-glow animate-ping shrink-0"></span>
+      <span class="font-headline-sm text-sm md:text-base text-primary font-bold flex items-center gap-1.5" id="welcome-speech-text">Bem-vindo! <span class="material-symbols-outlined text-[18px] text-secondary">waving_hand</span></span>
+    </div>
+    <!-- Robô Mascote Acenando -->
+    <svg class="w-40 h-40 md:w-48 md:h-48 drop-shadow-[0_16px_36px_rgba(0,180,216,0.4)] animate-robot-bob" fill="none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Antena -->
+      <line stroke="#00b4d8" stroke-width="3" x1="60" x2="60" y1="10" y2="24"></line>
+      <circle class="animate-ping" cx="60" cy="9" fill="#fd6912" r="4.5"></circle>
+      <circle cx="60" cy="9" fill="#ff853e" r="3.5"></circle>
+      <!-- Cabeça -->
+      <rect fill="#2b1348" height="38" rx="14" stroke="#00b4d8" stroke-width="2.5" width="54" x="33" y="24"></rect>
+      <rect fill="#0b0614" height="20" rx="8" width="40" x="40" y="32"></rect>
+      <!-- Olhos brilhantes -->
+      <ellipse cx="50" cy="42" fill="#00b4d8" rx="4" ry="5"></ellipse>
+      <circle cx="51" cy="40.5" fill="#ffffff" r="1.5"></circle>
+      <ellipse cx="70" cy="42" fill="#00b4d8" rx="4" ry="5"></ellipse>
+      <circle cx="71" cy="40.5" fill="#ffffff" r="1.5"></circle>
+      <!-- Sorriso -->
+      <path d="M54 49 Q60 53 66 49" fill="none" stroke="#4cd6fb" stroke-linecap="round" stroke-width="2"></path>
+      <!-- Corpo -->
+      <rect fill="#582c83" height="28" rx="10" stroke="#930aee" stroke-width="2" width="42" x="39" y="64"></rect>
+      <circle cx="60" cy="78" fill="#fd6912" r="5"></circle>
+      <!-- Braço Esquerdo -->
+      <path d="M39 70 Q24 78 30 88" fill="none" stroke="#fd6912" stroke-linecap="round" stroke-width="5"></path>
+      <circle cx="30" cy="88" fill="#00b4d8" r="4"></circle>
+      <!-- Braço Direito Acenando -->
+      <g class="animate-robot-wave">
+        <path d="M81 70 Q98 52 94 34" fill="none" stroke="#fd6912" stroke-linecap="round" stroke-width="5"></path>
+        <circle cx="94" cy="34" fill="#00b4d8" r="5"></circle>
+      </g>
+      <!-- Propulsores -->
+      <path d="M48 92 L44 106 L54 92 Z" fill="#fd6912" opacity="0.85"></path>
+      <path d="M66 92 L76 106 L72 92 Z" fill="#fd6912" opacity="0.85"></path>
+    </svg>
+    <!-- Logo + Opção de Resposta do Usuário -->
+    <div class="mt-3 flex flex-col items-center gap-3 w-full">
+      <img alt="Futuro Digital Logo Oficial" class="h-10 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+      <p class="font-body-sm text-xs md:text-sm text-on-surface-variant" id="welcome-status-text">
+        Curso <strong class="text-primary">Agentes de Inteligência Artificial</strong> • Casa da Juventude, RJ
+      </p>
+      <button class="mt-1 px-5 py-3 rounded-2xl bg-secondary hover:bg-orange-deep text-white font-label-sm text-xs md:text-sm font-bold shadow-xl cursor-pointer transition-all active:scale-95 flex items-center gap-2 max-w-sm" id="welcome-reply-btn" type="button">
+        <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+        <span>&#34;Obrigado! Posso Descobrir um pouco sobre o Futuro Digital?&#34;</span>
+      </button>
+      <button class="text-[11px] font-label-sm text-on-surface-variant hover:text-primary underline underline-offset-4 cursor-pointer transition-colors" id="skip-intro-btn" type="button">
+        Pular introdução
+      </button>
+    </div>
+  </div>
+</div>
+<!-- BACKGROUND ROBOTS LAYER (ESPALHADOS PELO SITE COM FRASES E LOGO) -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
+  <!-- Robô Background 01: Superior Esquerdo (Segurando Logo Futuro Digital + CTA) -->
+  <div class="animate-bg-robot-a absolute top-[14%] left-[4%] hidden md:flex flex-col items-center opacity-35 dark:opacity-45 max-w-[140px]">
+    <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-cyan-glow/45 text-[10px] font-label-sm text-cyan-glow font-bold text-center shadow-md">
+      Crie seu 1º Agente de IA!
+    </div>
+    <svg class="w-24 h-24 drop-shadow-[0_0_20px_rgba(0,180,216,0.45)]" fill="none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <line stroke="#00b4d8" stroke-dasharray="3 3" stroke-width="2" x1="60" x2="60" y1="8" y2="24"></line>
+      <circle cx="60" cy="8" fill="#fd6912" r="4"></circle>
+      <rect fill="#2b1348" height="44" rx="14" stroke="#00b4d8" stroke-width="2" width="60" x="30" y="24"></rect>
+      <rect fill="#0b0614" height="22" rx="8" width="44" x="38" y="34"></rect>
+      <circle cx="50" cy="45" fill="#00b4d8" r="4.5"></circle>
+      <circle cx="70" cy="45" fill="#00b4d8" r="4.5"></circle>
+      <rect fill="#582c83" height="24" rx="8" stroke="#930aee" stroke-width="1.5" width="40" x="40" y="72"></rect>
+      <path d="M30 56 Q16 74 36 86 M90 56 Q104 74 84 86" fill="none" stroke="#fd6912" stroke-linecap="round" stroke-width="4"></path>
+      <circle cx="36" cy="86" fill="#00b4d8" r="4"></circle>
+      <circle cx="84" cy="86" fill="#00b4d8" r="4"></circle>
+      <path d="M48 96 L44 112 M72 96 L76 112" stroke="#00b4d8" stroke-linecap="round" stroke-width="3"></path>
+    </svg>
+    <div class="-mt-4 px-2.5 py-1 rounded-xl bg-surface-container-highest/90 border border-cyan-glow/50 shadow-lg flex items-center justify-center">
+      <img alt class="h-5 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+    </div>
+  </div>
+  <!-- Robô Background 02: Inferior Direito (CTA) -->
+  <div class="animate-bg-robot-b absolute bottom-[16%] right-[6%] flex flex-col items-center opacity-30 md:opacity-35 dark:opacity-45 max-w-[136px]">
+    <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-purple-ultra/45 text-[10px] font-label-sm text-primary font-bold text-center shadow-md">
+      Acompanhe a próxima turma!
+    </div>
+    <svg class="w-24 h-24 drop-shadow-[0_0_24px_rgba(147,10,238,0.45)]" fill="none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="24" fill="#00b4d8" opacity="0.6" rx="20" ry="4"></ellipse>
+      <ellipse cx="88" cy="24" fill="#00b4d8" opacity="0.6" rx="20" ry="4"></ellipse>
+      <path d="M32 26 L48 42 M88 26 L72 42" stroke="#930aee" stroke-width="2.5"></path>
+      <circle cx="60" cy="60" fill="#1b112e" r="28" stroke="#fd6912" stroke-width="2"></circle>
+      <circle cx="60" cy="60" fill="#0b0614" r="16" stroke="#00b4d8" stroke-width="1.5"></circle>
+      <circle cx="60" cy="60" fill="#00b4d8" r="6"></circle>
+      <path d="M46 90 L60 108 L74 90 Z" fill="#fd6912" opacity="0.7"></path>
+    </svg>
+  </div>
+  <!-- Robô Background 03: Superior Direito (Segurando Logo Futuro Digital + CTA) -->
+  <div class="animate-bg-robot-d absolute top-[18%] right-[6%] hidden md:flex flex-col items-center opacity-35 dark:opacity-45 max-w-[136px]">
+    <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-secondary/45 text-[10px] font-label-sm text-secondary font-bold text-center shadow-md">
+      Entre na lista de espera!
+    </div>
+    <svg class="w-20 h-20 drop-shadow-[0_0_18px_rgba(253,105,18,0.4)]" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect fill="#23163b" height="36" rx="12" stroke="#fd6912" stroke-width="2" width="44" x="28" y="20"></rect>
+      <circle cx="42" cy="38" fill="#00b4d8" r="4"></circle>
+      <circle cx="58" cy="38" fill="#00b4d8" r="4"></circle>
+      <rect fill="#582c83" height="18" rx="6" width="28" x="36" y="60"></rect>
+      <path d="M28 48 Q14 62 30 74 M72 48 Q86 62 70 74" fill="none" stroke="#00b4d8" stroke-linecap="round" stroke-width="3"></path>
+    </svg>
+    <div class="-mt-3 px-2 py-1 rounded-lg bg-surface-container-highest/90 border border-secondary/50 shadow-md">
+      <img alt class="h-4 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+    </div>
+  </div>
+  <!-- Robô Background 04: Inferior Esquerdo (CTA) -->
+  <div class="animate-bg-robot-c absolute bottom-[14%] left-[8%] flex flex-col items-center opacity-30 md:opacity-35 dark:opacity-45 max-w-[136px]">
+    <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-cyan-glow/45 text-[10px] font-label-sm text-cyan-glow font-bold text-center shadow-md">
+      Vem criar com IA no RJ!
+    </div>
+    <svg class="w-20 h-20 drop-shadow-[0_0_20px_rgba(0,180,216,0.4)]" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="45" fill="#1b112e" r="24" stroke="#00b4d8" stroke-width="2"></circle>
+      <rect fill="#0b0614" height="14" rx="6" width="32" x="34" y="38"></rect>
+      <circle cx="42" cy="45" fill="#fd6912" r="3.5"></circle>
+      <circle cx="58" cy="45" fill="#fd6912" r="3.5"></circle>
+      <path d="M36 72 L50 88 L64 72 Z" fill="#930aee" opacity="0.8"></path>
+    </svg>
+  </div>
+  <!-- Robô Background 05: Centro-Esquerda (CTA) -->
+  <div class="animate-bg-robot-c absolute top-[46%] left-[12%] hidden lg:flex flex-col items-center opacity-30 dark:opacity-40 max-w-[132px]">
+    <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-secondary/45 text-[10px] font-label-sm text-secondary font-bold text-center shadow-md">
+      32 encontros presenciais!
+    </div>
+    <svg class="w-20 h-20 drop-shadow-[0_0_18px_rgba(253,105,18,0.35)]" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <line stroke="#fd6912" stroke-width="2" x1="50" x2="50" y1="8" y2="20"></line>
+      <circle cx="50" cy="8" fill="#00b4d8" r="3.5"></circle>
+      <rect fill="#1b112e" height="32" rx="10" stroke="#930aee" stroke-width="2" width="44" x="28" y="20"></rect>
+      <circle cx="41" cy="36" fill="#00b4d8" r="4"></circle>
+      <circle cx="59" cy="36" fill="#00b4d8" r="4"></circle>
+      <rect fill="#582c83" height="18" rx="6" width="30" x="35" y="56"></rect>
+      <path d="M35 64 L22 72 M65 64 L78 72" stroke="#fd6912" stroke-linecap="round" stroke-width="3"></path>
+    </svg>
+  </div>
+  <!-- Robô Background 06: Centro-Direita (CTA) -->
+  <div class="animate-bg-robot-d absolute top-[50%] right-[12%] hidden lg:flex flex-col items-center opacity-30 dark:opacity-40 max-w-[132px]">
+    <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-cyan-glow/45 text-[10px] font-label-sm text-cyan-glow font-bold text-center shadow-md">
+      Confira o cronograma!
+    </div>
+    <svg class="w-20 h-20 drop-shadow-[0_0_18px_rgba(0,180,216,0.35)]" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="40" fill="#23163b" r="20" stroke="#fd6912" stroke-width="2"></circle>
+      <circle cx="43" cy="38" fill="#00b4d8" r="3.5"></circle>
+      <circle cx="57" cy="38" fill="#00b4d8" r="3.5"></circle>
+      <path d="M43 47 Q50 52 57 47" fill="none" stroke="#00b4d8" stroke-linecap="round" stroke-width="2"></path>
+      <rect fill="#582c83" height="20" rx="8" width="28" x="36" y="62"></rect>
+      <path d="M40 82 L36 94 M60 82 L64 94" stroke="#930aee" stroke-linecap="round" stroke-width="3"></path>
+    </svg>
+  </div>
+</div>
+<!-- HEADER / NAVIGATION (SITE SCROLL) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-highest/60 shadow-[0_2px_12px_rgba(88,44,131,0.04)]">
+<div class="h-[3px] w-0 bg-gradient-to-r from-secondary via-purple-ultra to-cyan-glow transition-[width] duration-150 ease-out" id="scroll-progress"></div>
+<div class="h-20 max-w-7xl mx-auto px-4 lg:px-8 flex items-center justify-between gap-3">
+<a class="flex items-center gap-2.5 shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]" href="#hero">
+<div class="flex items-center gap-2.5">
+<div class="flex items-center justify-center">
+<img alt="Futuro Digital Logo Oficial" class="h-8 md:h-9 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+</div>
+<div class="hidden xl:flex flex-col border-l border-surface-container-highest pl-2.5">
+<span class="font-headline-sm text-[13px] text-primary tracking-tight font-bold leading-none whitespace-nowrap">FUTURO DIGITAL</span>
+<span class="font-label-sm text-[10px] text-secondary font-bold uppercase tracking-wider mt-0.5 whitespace-nowrap">Casa da Juventude • RJ</span>
+</div>
+</div>
+</a>
+<nav class="hidden lg:flex items-center gap-1" id="main-nav">
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#projeto">O Projeto</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#curso-ia">Curso &amp; Módulos</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#cronograma">Cronograma</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#laboratorio">Laboratório</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#simulador">Simulador</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#jornada">Metodologia</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#pioneiros">Pioneiros</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#mostra">Mostra</a>
+<a class="nav-link font-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap" href="#faq">FAQ</a>
+</nav>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Alternar tema claro e escuro" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/70 text-primary font-label-sm text-xs font-bold cursor-pointer transition-all active:scale-95 whitespace-nowrap" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" id="theme-toggle-icon">light_mode</span>
+<span class="hidden sm:inline" id="theme-toggle-label">Claro</span>
+</button>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant/70 text-on-surface-variant font-label-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px]">lock</span> Vagas Fechadas
+      </div>
+<div class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary font-label-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 100% Gratuito
+      </div>
+</div>
+</div>
+</header>
+<main class="w-full pt-20 bg-transparent relative z-10">
+<!-- ==========================================
+       SEÇÃO 1: HERO
+       ========================================== -->
+<section class="relative w-full pt-10 pb-20 md:py-24 overflow-hidden scroll-mt-20" id="hero">
+<div class="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-primary-fixed blur-3xl opacity-60 pointer-events-none -z-10"></div>
+<div class="absolute bottom-10 right-0 w-[500px] h-[500px] rounded-full bg-secondary-fixed blur-[120px] opacity-45 pointer-events-none -z-10"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Hero Content -->
+<div class="lg:col-span-7 flex flex-col items-start gap-6 reveal-item revealed">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3.5 py-1.5 rounded-full bg-secondary text-white font-label-sm text-xs font-bold uppercase tracking-widest shadow-sm">
+              FUTURO DIGITAL • RJ
+            </span>
+<span class="px-3.5 py-1.5 rounded-full bg-primary-fixed text-primary font-label-sm text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Agentes de Inteligência Artificial
+            </span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-highest border border-outline-variant/70 text-on-surface-variant font-label-sm text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+              Vagas Atualmente Fechadas
+            </span>
+</div>
+<h1 class="font-headline-xl text-4xl sm:text-5xl lg:text-6xl text-primary font-bold tracking-tight leading-[1.08]">
+            O futuro é de <span class="text-secondary underline decoration-orange-brand/40 underline-offset-8">quem cria.</span>
+</h1>
+<p class="font-body-lg text-lg sm:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+            Laboratório de cultura digital e inteligência artificial na <strong>Casa da Juventude (Rua Camerino, 28 • Centro, RJ)</strong>. Uma experiência imersiva no curso <strong>Agentes de Inteligência Artificial</strong>, unindo arte, tecnologia computacional e criação autoral.
+          </p>
+<!-- Botões informativos estritos de navegação pelo curso -->
+<div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+<a class="btn-glow-orange w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary hover:bg-orange-deep text-white font-headline-sm text-base shadow-[0_8px_24px_-4px_rgba(253,105,18,0.4)] font-bold cursor-pointer" href="#curso-ia">
+<span>Explorar os 3 Módulos de IA</span>
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</a>
+<a class="btn-glow-purple w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-primary font-headline-sm text-base border border-outline-variant/60 font-bold cursor-pointer" href="#jornada">
+<span>Conhecer Metodologia</span>
+<span class="material-symbols-outlined text-[20px]">explore</span>
+</a>
+</div>
+<!-- Quick Metrics Bar -->
+<div class="grid grid-cols-3 gap-4 pt-4 w-full">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col gap-1 shadow-sm hover:border-secondary/50 hover:bg-surface-container-lowest hover:shadow-md transition-all duration-300 cursor-pointer">
+<span class="font-headline-lg text-2xl md:text-3xl text-primary font-bold">Fechadas</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Vagas (25 / Turma)</span>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col gap-1 shadow-sm hover:border-secondary/50 hover:bg-surface-container-lowest hover:shadow-md transition-all duration-300 cursor-pointer">
+<span class="font-headline-lg text-2xl md:text-3xl text-secondary font-bold">32</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Encontros Semanais</span>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col gap-1 shadow-sm hover:border-purple-deep/50 hover:bg-surface-container-lowest hover:shadow-md transition-all duration-300 cursor-pointer">
+<span class="font-headline-lg text-2xl md:text-3xl text-purple-deep font-bold">Nov. – Mar.</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Duração da 1ª Turma</span>
+</div>
+</div>
+</div>
+<!-- Right Hero Visual -->
+<div class="lg:col-span-5 relative reveal-item delay-200 revealed">
+<div class="relative mx-auto max-w-lg lg:max-w-none">
+<div class="absolute -top-6 -right-6 w-28 h-28 rounded-3xl bg-secondary/15 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl bg-surface-container-high aspect-[1/1.05] ring-2 ring-primary/10">
+<img alt="Laboratório de cultura digital e IA do Futuro Digital com jovens e adultos desenvolvendo criações tecnológicas autorais" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBADv9J8YgnT-6YIUUL4YTC8cbd1ROtmuQi5sfMvYwgXbfZmVbhw3pOeSpLuprV2pbOQQm47HKZsddF534NzGNi_h1Fz1SLwrrb02TK7eSaOaXuvn05vE-vLsU74gGITpt25kV01B-Lp4DubZgIjsayb0ptnKSrgflneO2PyS7eIbO3HVkYhwgdGLD0bhubDLCHR2YhN1GkNkQbNrOjwyTGbz7WSJUYpSBaUs58kJlbG3dJuenA3UHkCA">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent flex flex-col justify-end p-6 md:p-8">
+<div class="flex items-center gap-2 mb-2 flex-wrap">
+<span class="px-3 py-1 rounded-lg bg-surface-container-lowest/95 backdrop-blur-md text-primary font-label-md text-xs font-bold">
+                    Casa da Juventude • Rua Camerino, 28 • Centro, RJ
+                  </span>
+<span class="px-2.5 py-1 rounded-lg bg-cyan-glow text-tertiary-container font-label-sm text-xs font-bold">
+                    Cultura &amp; Inovação
+                  </span>
+</div>
+<p class="font-headline-sm text-lg md:text-xl text-white font-medium">
+                  &#34;Tecnologia, criatividade e novas possibilidades para o futuro.&#34;
+                </p>
+</div>
+</div>
+<!-- Floating tag com Logo Integrada -->
+<div class="absolute -bottom-6 -left-6 z-20 p-4 rounded-2xl bg-surface-container-lowest shadow-xl flex items-center gap-3 border border-surface-container-highest">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 p-1 flex items-center justify-center">
+<img alt="Ícone Futuro Digital" class="w-10 h-10 object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-sm text-primary font-bold">Formação Pública em IA</span>
+<span class="font-body-sm text-xs text-on-surface-variant">Público: 15 a 50 anos • 100% Gratuito</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==============================================================
+       DIVISÓRIA 1: MASCOTE ROBÔ 01 (PATRULHA ULTRA-SUAVE EM LOOP CONTÍNUO)
+       ============================================================== -->
+<!-- ==========================================
+       SEÇÃO 2: O PROJETO (02)
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low/75 relative scroll-mt-20" id="projeto">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item revealed">
+<div class="flex flex-col gap-3 max-w-2xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">domain</span>
+<span class="font-label-lg text-xs text-secondary uppercase font-bold tracking-widest">Apresentação Institucional</span>
+</div>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+            O Projeto Futuro Digital
+          </h2>
+<p class="font-body-md text-on-surface-variant">
+            Um ecossistema formativo e criativo pioneiro no coração do Rio de Janeiro. Nosso propósito é democratizar o acesso às ferramentas de ponta em inteligência artificial, unindo cultura, arte contemporânea e experimentação prática autoral.
+          </p>
+</div>
+<div class="px-4 py-2.5 rounded-2xl bg-surface-container-highest border border-outline-variant/40 flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-glow animate-ping"></span>
+<span class="font-label-md text-xs font-bold text-primary">Inovação e Cultura Digital no RJ</span>
+</div>
+</div>
+<!-- Key Numbers Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-item delay-100 revealed">
+<!-- 25 participantes -->
+<div class="interactive-card border border-transparent p-6 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:border-primary/30 hover:shadow-xl">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">groups</span>
+</div>
+<div>
+<span class="font-headline-xl text-3xl md:text-4xl text-primary font-bold">25</span>
+<h3 class="font-headline-sm text-base text-primary font-semibold mt-1">Participantes por Turma</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-2 leading-relaxed">
+              Turmas imersivas com acompanhamento pedagógico individualizado e dinâmicas colaborativas.
+            </p>
+</div>
+</div>
+<!-- 32 encontros -->
+<div class="interactive-card border border-transparent p-6 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:border-secondary/40 hover:shadow-xl">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-secondary transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">calendar_month</span>
+</div>
+<div>
+<span class="font-headline-xl text-3xl md:text-4xl text-secondary font-bold">32</span>
+<h3 class="font-headline-sm text-base text-primary font-semibold mt-1">Encontros Semanais</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-2 leading-relaxed">
+              Sessões com laboratório prático, estudos de caso e mentoria direta com especialistas.
+            </p>
+</div>
+</div>
+<!-- Nov. até Março -->
+<div class="interactive-card border border-transparent p-6 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:border-purple-deep/40 hover:shadow-xl">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-purple-deep transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">hourglass_top</span>
+</div>
+<div>
+<span class="font-headline-xl text-3xl md:text-4xl text-purple-deep font-bold">Nov. – Mar.</span>
+<h3 class="font-headline-sm text-base text-primary font-semibold mt-1">Duração da 1ª Turma</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-2 leading-relaxed">
+              De novembro até março: ciclo pedagógico integral com fundamentos teóricos, laboratório experimental e mostra autoral.
+            </p>
+</div>
+</div>
+<!-- Público Alvo -->
+<div class="interactive-card border border-transparent p-6 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:border-primary/30 hover:shadow-xl">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">diversity_3</span>
+</div>
+<div>
+<span class="font-headline-xl text-3xl md:text-4xl text-primary font-bold">15 a 50</span>
+<h3 class="font-headline-sm text-base text-primary font-semibold mt-1">Jovens e Adultos</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-2 leading-relaxed">
+              Acesso democrático e gratuito a pessoas interessadas em tecnologia, arte e transição digital.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==============================================================
+       DIVISÓRIA 2: MASCOTE ROBÔ 02 (PATRULHA ULTRA-SUAVE EM LOOP CONTÍNUO)
+       ============================================================== -->
+<!-- ==========================================
+       SEÇÃO 3: CURSO AGENTES DE INTELIGÊNCIA ARTIFICIAL (03)
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface/75 relative scroll-mt-20" id="curso-ia">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center gap-3 reveal-item revealed">
+<div class="flex flex-wrap items-center justify-center gap-2">
+<span class="px-3.5 py-1 rounded-full bg-secondary-fixed text-secondary-container font-label-sm text-xs font-bold uppercase tracking-wider">
+            Foco Central da Formação
+          </span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-xs font-bold uppercase tracking-wider">
+            100% Gratuito
+          </span>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest border border-outline-variant/70 text-on-surface-variant font-label-sm text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Vagas Fechadas
+          </span>
+</div>
+<h2 class="font-headline-xl text-3xl md:text-5xl text-primary font-bold tracking-tight">
+          Curso Agentes de Inteligência Artificial
+        </h2>
+<p class="font-body-md text-on-surface-variant">
+          Formação estruturada para desmistificar a Inteligência Artificial e capacitar criadores a desenhar, programar e orquestrar agentes autônomos orientados à criação cultural e resolução prática de desafios.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-item delay-100 revealed">
+<!-- Módulo 1 -->
+<div class="interactive-card p-8 rounded-3xl bg-surface-container-low border border-surface-container-highest hover:border-primary/40 hover:bg-surface-container-lowest flex flex-col justify-between shadow-sm cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center font-headline-sm font-bold shadow-sm">
+              01
+            </div>
+<h3 class="font-headline-md text-xl text-primary font-bold">Fundamentos de IA</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Base conceitual sólida sobre redes neurais, grandes modelos de linguagem (LLMs), engenharia de prompts contextual, ética de dados e impacto sociocultural no Rio e no mundo.
+            </p>
+<ul class="space-y-2 pt-2 border-t border-surface-container-highest/60 text-xs text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Modelos Fundacionais &amp; LLMs
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Engenharia de Instruções &amp; Contexto
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Letramento Digital Crítico &amp; Ética
+              </li>
+</ul>
+</div>
+<div class="pt-6 mt-6 border-t border-surface-container-highest">
+<span class="font-label-sm text-[11px] text-secondary font-bold uppercase tracking-wider">Módulo Introdutório</span>
+</div>
+</div>
+<!-- Módulo 2 -->
+<div class="interactive-card interactive-card-orange p-8 rounded-3xl bg-surface-container-lowest border-2 border-secondary shadow-lg flex flex-col justify-between relative cursor-pointer hover:shadow-2xl transition-all duration-300">
+<div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-secondary text-white font-label-sm text-[10px] font-bold uppercase tracking-wider shadow-sm">
+            Destaque Central
+          </div>
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary text-white flex items-center justify-center font-headline-sm font-bold shadow-md">
+              02
+            </div>
+<h3 class="font-headline-md text-xl text-primary font-bold">Agentes Autônomos</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Desenvolvimento de sistemas capazes de raciocinar em múltiplos passos, tomar decisões, navegar na web, processar documentos e agir cooperativamente em enxames especializados.
+            </p>
+<ul class="space-y-2 pt-2 border-t border-surface-container-highest/60 text-xs text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Arquiteturas Multiagente Autônomas
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Memória Semântica &amp; RAG Local
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Tomada de Decisão em Cadeia (ReAct)
+              </li>
+</ul>
+</div>
+<div class="pt-6 mt-6 border-t border-surface-container-highest">
+<span class="font-label-sm text-[11px] text-primary font-bold uppercase tracking-wider">Módulo de Aprofundamento</span>
+</div>
+</div>
+<!-- Módulo 3 -->
+<div class="interactive-card p-8 rounded-3xl bg-surface-container-low border border-surface-container-highest hover:border-purple-deep/40 hover:bg-surface-container-lowest flex flex-col justify-between shadow-sm cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary-container text-white flex items-center justify-center font-headline-sm font-bold shadow-sm">
+              03
+            </div>
+<h3 class="font-headline-md text-xl text-primary font-bold">Workflows &amp; Automação</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Integração prática dos agentes com APIs, ferramentas no-code/low-code, canais de mensageria e rotinas de produtividade para geração de valor real em projetos criativos cariocas.
+            </p>
+<ul class="space-y-2 pt-2 border-t border-surface-container-highest/60 text-xs text-on-surface">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Automações Integradas com APIs
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Workflows Visuais e Pipelines de Produção
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+                Publicação e Prototipagem Prática
+              </li>
+</ul>
+</div>
+<div class="pt-6 mt-6 border-t border-surface-container-highest">
+<span class="font-label-sm text-[11px] text-purple-deep font-bold uppercase tracking-wider">Módulo Prático</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==============================================================
+       CRONOGRAMA OFICIAL DE AULAS (2026 – 2027)
+       ============================================================== -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low/85 border-t border-surface-container-highest relative scroll-mt-20" id="cronograma">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-item">
+<div class="max-w-2xl">
+<span class="font-label-sm text-xs font-bold uppercase tracking-widest text-secondary">Cronograma Oficial • 2026 – 2027</span>
+<h2 class="font-headline-lg text-3xl md:text-4xl text-primary mt-2">Agenda Completa dos 8 Módulos</h2>
+<p class="font-body-md text-on-surface-variant mt-3">
+          32 encontros presenciais às <strong>terças e quintas-feiras, das 14h às 15h30</strong>, na Casa da Juventude (Rua Camerino, 28 • Centro, RJ), conduzidos pelos professores <strong>Tiago Taurian</strong> e <strong>Rafael Carvalho</strong>.
+        </p>
+</div>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant/60 text-xs font-label-sm font-bold text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px] text-secondary">calendar_month</span>
+        Nov 2026 – Mar 2027 • Mostra Cultural em 11/03
+      </div>
+</div>
+
+<!-- Seletor de Módulos do Cronograma -->
+<div class="flex flex-wrap gap-2 mb-8 reveal-item" id="schedule-tabs" role="tablist">
+<button class="schedule-tab active px-3.5 py-2 rounded-xl bg-secondary text-white font-label-sm text-xs font-bold shadow-md cursor-pointer transition-all" data-module="1" role="tab" type="button">Módulo 1 • Fundamentos</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="2" role="tab" type="button">Módulo 2 • Prompts</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="3" role="tab" type="button">Módulo 3 • Validação</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="4" role="tab" type="button">Módulo 4 • Negócios</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="5" role="tab" type="button">Módulo 5 • Marketing</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="6" role="tab" type="button">Módulo 6 • Lovable</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="7" role="tab" type="button">Módulo 7 • Agentes IA</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant/60 text-on-surface-variant font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="8" role="tab" type="button">Módulo 8 • Grande Salto</button>
+<button class="schedule-tab px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary font-label-sm text-xs font-bold cursor-pointer transition-all" data-module="all" role="tab" type="button">Ver Todos (8)</button>
+</div>
+
+<!-- Container Dinâmico do Cronograma -->
+<div class="grid grid-cols-1 gap-6" id="schedule-panels">
+<!-- Módulo 1 -->
+<div class="schedule-panel p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="1">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-[11px] font-bold uppercase tracking-wider">03 a 12 Nov 2026 • Módulo 1</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">Fundamentos da IA</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Introdução ao universo da inteligência artificial, seus conceitos, aplicações e ferramentas essenciais para o mundo atual.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Tiago Taurian</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 1.1</span><span class="text-on-surface-variant">03/11/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">O Mundo da Inteligência Artificial</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 1.2</span><span class="text-on-surface-variant">05/11/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Como as Máquinas Aprendem a Falar</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 1.3</span><span class="text-on-surface-variant">10/11/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Agentes de IA</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 1.4</span><span class="text-on-surface-variant">12/11/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Ferramentas e Workspace Profissional</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 2 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="2">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-purple-ultra/15 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider">17 a 26 Nov 2026 • Módulo 2</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">Engenharia de Prompts</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Aprenda a se comunicar de forma estratégica com a inteligência artificial e explore o potencial dos prompts para criar soluções reais.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Tiago Taurian</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 2.1</span><span class="text-on-surface-variant">17/11/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">O Poder do Prompt</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 2.2</span><span class="text-on-surface-variant">19/11/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Os Quatro Primeiros Pilares: T, A, U, R</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 2.3</span><span class="text-on-surface-variant">24/11/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Os Três Últimos Pilares: I, A, N</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 2.4</span><span class="text-on-surface-variant">26/11/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Projeto Final: Construindo um Assistente de IA</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 3 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="3">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-purple-ultra/15 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider">01 a 10 Dez 2026 • Módulo 3</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">Validação de Ideias Reais</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Descubra como identificar oportunidades de mercado e validar ideias com o apoio da inteligência artificial, utilizando métodos práticos e ágeis.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Tiago Taurian</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 3.1</span><span class="text-on-surface-variant">01/12/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Encontrando Dores Reais de Mercado</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 3.2</span><span class="text-on-surface-variant">03/12/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Framework 5 PM: Validando Ideias</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 3.3</span><span class="text-on-surface-variant">08/12/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Design Thinking Acelerado por IA</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 3.4</span><span class="text-on-surface-variant">10/12/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Validação com Fake Door e Concierge MVP</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 4 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-[11px] font-bold uppercase tracking-wider">15 Dez 2026 a 07 Jan 2027 • Módulo 4</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">Modelos de Negócios Digitais</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Aprenda a estruturar modelos de negócios digitais viáveis, alinhando estratégia, proposta de valor e monetização com apoio de IA.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Rafael Carvalho</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 4.1</span><span class="text-on-surface-variant">15/12/2026 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">A Matemática da Escala: Dominando CAC, LTV e Economia Unitária</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 4.2</span><span class="text-on-surface-variant">17/12/2026 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Como Cobrar: Assinaturas, Freemium e Estratégias de Preço</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 4.3</span><span class="text-on-surface-variant">05/01/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Blindagem de Receita: Estratégias Práticas Antichurn</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 4.4</span><span class="text-on-surface-variant">07/01/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Projeto Final: Modelando seu Negócio Digital</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 5 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="5">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-purple-ultra/15 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider">12 a 21 Jan 2027 • Módulo 5</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">Tração e Marketing Digital</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Entenda como atrair, engajar e converter clientes utilizando estratégias de marketing digital e automação com apoio de IA.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Rafael Carvalho</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 5.1</span><span class="text-on-surface-variant">12/01/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Máquina de Aquisição: Construindo Autoridade Digital</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 5.2</span><span class="text-on-surface-variant">14/01/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Onde o Cliente Está: Dominando SEO, Google e LinkedIn Ads</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 5.3</span><span class="text-on-surface-variant">19/01/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Ímãs de Conversão: Iscas Digitais e Webinars que Vendem</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 5.4</span><span class="text-on-surface-variant">21/01/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Projeto: Seu Funil de Vendas 100% Automatizado</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 6 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-purple-ultra/15 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider">18 Fev a 02 Mar 2027 • Módulo 6</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">No-Code com Lovable</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Crie produtos digitais sem precisar programar, utilizando ferramentas no-code e inteligência artificial para desenvolver, integrar e lançar soluções completas.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Tiago Taurian</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 6.1</span><span class="text-on-surface-variant">18/02/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">O Fim do Código: Introdução ao Lovable</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 6.2</span><span class="text-on-surface-variant">23/02/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Construindo uma Plataforma EAD Completa</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 6.3</span><span class="text-on-surface-variant">25/02/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Integrações: Transformando Produto em Negócios</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 6.4</span><span class="text-on-surface-variant">02/03/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Deploy, Domínio e Lançamento</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 7 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="7">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-[11px] font-bold uppercase tracking-wider">26 Jan a 04 Fev 2027 • Módulo 7</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">Agentes Autônomos de IA</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Aprenda a criar agentes de inteligência artificial autônomos para automatizar tarefas, melhorar processos e gerar eficiência em projetos e negócios.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Rafael Carvalho</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 7.1</span><span class="text-on-surface-variant">26/01/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">IAs que Pensam e Agem: Dominando o Framework ReAct</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 7.2</span><span class="text-on-surface-variant">28/01/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Conectando o Cérebro: Integrações Avançadas com Webhooks no n8n</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 7.3</span><span class="text-on-surface-variant">02/02/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">A Caixa Preta: Ética, Vieses e Privacidade na Prática</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 7.4</span><span class="text-on-surface-variant">04/02/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Copilotos, não Substitutos: A Camada de Supervisão Humana</p>
+</div>
+</div>
+</div>
+
+<!-- Módulo 8 -->
+<div class="schedule-panel hidden p-6 md:p-8 rounded-3xl bg-surface-container-lowest border border-surface-container-highest shadow-sm" data-module-panel="8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-surface-container-highest">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-purple-ultra/15 text-primary font-label-sm text-[11px] font-bold uppercase tracking-wider">16 Fev a 11 Mar 2027 • Módulo 8</span>
+<h3 class="font-headline-md text-2xl text-primary mt-2">O Grande Salto</h3>
+<p class="font-body-sm text-sm text-on-surface-variant mt-1">Consolide seus aprendizados, desenvolva um projeto final e prepare-se para aplicar suas habilidades no mundo real, culminando na Mostra Cultural.</p>
+</div>
+<div class="flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-1.5 shrink-0 text-xs font-label-sm">
+<span class="px-3 py-1 rounded-lg bg-surface-container-high text-primary font-bold">Prof. Rafael Carvalho</span>
+<span class="text-on-surface-variant">Terças e Quintas • 14h às 15h30</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 8.1</span><span class="text-on-surface-variant">16/02/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Planejamento do Projeto Final: Da Ideia à Execução</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 8.2</span><span class="text-on-surface-variant">04/03/2027 • TER</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Apresentação e Validação dos Projetos</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 8.3</span><span class="text-on-surface-variant">09/03/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-primary font-bold">Próximos Passos: Carreira, Empreendedorismo e Oportunidades</p>
+</div>
+<div class="p-4 rounded-2xl bg-secondary/10 border border-secondary/40">
+<div class="flex items-center justify-between text-xs font-label-sm mb-2"><span class="font-bold text-secondary">Aula 8.4</span><span class="text-on-surface-variant">11/03/2027 • QUI</span></div>
+<p class="font-headline-sm text-sm text-secondary font-bold">Mostra Cultural</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==============================================================
+       SIMULADOR INTERATIVO DE TAREFAS DOS AGENTES DE IA
+       ============================================================== -->
+<section class="w-full py-16 bg-surface-container-high/60 border-y border-surface-container-highest relative overflow-hidden scroll-mt-20" id="simulador">
+<div class="max-w-6xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-glow/15 text-tertiary font-label-sm text-xs font-bold uppercase mb-2">
+<span class="w-2 h-2 rounded-full bg-cyan-glow animate-pulse"></span>
+            Simulação Interativa de Agentes
+          </div>
+<h3 class="font-headline-lg text-2xl md:text-3xl text-primary font-bold">
+            Teste os Mini-Serviços de IA em Tempo Real
+          </h3>
+<p class="font-body-sm text-on-surface-variant text-sm mt-1">
+            Clique nos botões abaixo para disparar agentes inteligentes e acompanhar o processamento de tarefas em cadeia.
+          </p>
+</div>
+<div class="flex gap-2">
+<button class="btn-glow-purple px-4 py-2.5 rounded-xl bg-primary text-white font-headline-sm text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md hover:bg-purple-deep" id="btn-agent-art">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+            Disparar Agente Visual
+          </button>
+<button class="btn-glow-orange px-4 py-2.5 rounded-xl bg-secondary text-white font-headline-sm text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md hover:bg-orange-deep" id="btn-agent-data">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+            Disparar Agente Automação
+          </button>
+</div>
+</div>
+<!-- Terminal Interativo de Execução -->
+<div class="terminal-glow rounded-3xl bg-[#120a1f] text-surface p-6 md:p-8 font-mono text-xs md:text-sm border border-purple-deep/50 relative overflow-hidden">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+<span class="ml-2 text-[11px] text-cyan-glow font-bold">agente-sandbox-terminal@futurodigital:~$</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-cyan-glow/20 text-cyan-glow text-[11px] font-bold" id="agent-status-label">
+            Status: Aguardando Comando
+          </span>
+</div>
+<!-- Log de Saída Interativo -->
+<div class="space-y-2 min-h-[110px] text-white/90" id="terminal-output">
+<p class="text-white/60">// Clique em um dos botões acima para iniciar uma simulação multiagente autônoma.</p>
+<p class="text-white/40">// Robôs conectados: Drone Agente #01 (Difusão), Drone Agente #02 (Indexador RAG), Assistente #03 (Pipeline).</p>
+</div>
+<div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/50">
+<span>Framework de Execução: LangGraph + ReAct Agêntico</span>
+<span class="text-cyan-glow flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-glow animate-ping"></span> Rede Ativa
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       SEÇÃO 4: LABORATÓRIO (04) - AS 6 ÁREAS
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low/75 relative overflow-hidden scroll-mt-20" id="laboratorio">
+<div aria-hidden="true" class="animate-bg-robot-b pointer-events-none select-none absolute top-10 right-4 hidden lg:flex flex-col items-center opacity-25 dark:opacity-35 z-0 max-w-[160px]">
+  <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-cyan-glow/45 text-[10px] font-label-sm text-cyan-glow font-bold text-center shadow-md">
+    Teste os agentes ao vivo!
+  </div>
+  <svg class="w-24 h-24 drop-shadow-[0_0_20px_rgba(0,180,216,0.4)]" fill="none" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <line stroke="#fd6912" stroke-width="2" x1="55" x2="55" y1="6" y2="20"></line>
+    <circle cx="55" cy="6" fill="#00b4d8" r="3.5"></circle>
+    <rect fill="#2b1348" height="36" rx="12" stroke="#00b4d8" stroke-width="2" width="48" x="31" y="20"></rect>
+    <circle cx="46" cy="38" fill="#00b4d8" r="4"></circle>
+    <circle cx="64" cy="38" fill="#00b4d8" r="4"></circle>
+    <rect fill="#582c83" height="20" rx="7" width="32" x="39" y="60"></rect>
+    <path d="M31 46 Q15 62 34 76 M79 46 Q95 62 76 76" fill="none" stroke="#fd6912" stroke-linecap="round" stroke-width="3"></path>
+  </svg>
+  <div class="-mt-4 px-2.5 py-1 rounded-xl bg-surface-container-highest/90 border border-cyan-glow/50 shadow-lg">
+    <img alt class="h-5 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+  </div>
+</div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item revealed">
+<div class="flex flex-col gap-3 max-w-2xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">biotech</span>
+<span class="font-label-lg text-xs text-secondary uppercase font-bold tracking-widest">Laboratório de Criação</span>
+</div>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+            As 6 Áreas de Experimentação
+          </h2>
+<p class="font-body-md text-on-surface-variant">
+            Um ambiente de experimentação livre e orientado a projetos, onde arte contemporânea, design e tecnologias emergentes convergem em aplicações autorais.
+          </p>
+</div>
+<div class="text-right hidden md:block">
+<span class="px-4 py-2 rounded-xl bg-surface-container-highest font-label-md text-xs text-primary font-bold">
+            6 Eixos Confirmados
+          </span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-item delay-100 revealed">
+<!-- Área 1: Imagens com IA -->
+<div class="interactive-card p-7 rounded-3xl bg-surface-container-lowest border border-transparent hover:border-secondary/40 shadow-sm flex flex-col justify-between gap-6 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="w-12 h-12 rounded-2xl bg-orange-brand/15 text-secondary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">image</span>
+</div>
+<span class="font-label-sm text-xs text-secondary font-bold tracking-wider">ÁREA 01</span>
+<h3 class="font-headline-md text-xl text-primary font-bold">Imagens com IA</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Geração, composição e refino estético com difusão latente, controle estrutural (ControlNet) e criação de universos visuais autorais de alta fidelidade.
+            </p>
+</div>
+</div>
+<!-- Área 2: Narrativas Digitais -->
+<div class="interactive-card p-7 rounded-3xl bg-surface-container-lowest border border-transparent hover:border-primary/40 shadow-sm flex flex-col justify-between gap-6 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">menu_book</span>
+</div>
+<span class="font-label-sm text-xs text-primary font-bold tracking-wider">ÁREA 02</span>
+<h3 class="font-headline-md text-xl text-primary font-bold">Narrativas Digitais</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Storytelling interativo, roteiros não lineares, personas sintéticas e criação de ficções especulativas com suporte de modelos generativos de texto.
+            </p>
+</div>
+</div>
+<!-- Área 3: Produção Audiovisual -->
+<div class="interactive-card p-7 rounded-3xl bg-surface-container-lowest border border-transparent hover:border-secondary/40 shadow-sm flex flex-col justify-between gap-6 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed text-secondary-container flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">movie_filter</span>
+</div>
+<span class="font-label-sm text-xs text-secondary-container font-bold tracking-wider">ÁREA 03</span>
+<h3 class="font-headline-md text-xl text-primary font-bold">Produção Audiovisual</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Vídeos generativos, animações em IA, sintetização de voz, trilhas sonoras algorítmicas e edição híbrida experimental para novos formatos visuais.
+            </p>
+</div>
+</div>
+<!-- Área 4: Design Generativo -->
+<div class="interactive-card p-7 rounded-3xl bg-surface-container-lowest border border-transparent hover:border-purple-ultra/40 shadow-sm flex flex-col justify-between gap-6 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="w-12 h-12 rounded-2xl bg-purple-ultra/15 text-purple-ultra flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">draw</span>
+</div>
+<span class="font-label-sm text-xs text-purple-ultra font-bold tracking-wider">ÁREA 04</span>
+<h3 class="font-headline-md text-xl text-primary font-bold">Design Generativo</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Exploração gráfica paramétrica, identidades visuais dinâmicas, tipografia experimental e prototipagem de produtos com auxílio de algoritmos.
+            </p>
+</div>
+</div>
+<!-- Área 5: Experimentação Tecnológica -->
+<div class="interactive-card p-7 rounded-3xl bg-surface-container-lowest border border-transparent hover:border-primary/40 shadow-sm flex flex-col justify-between gap-6 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">terminal</span>
+</div>
+<span class="font-label-sm text-xs text-primary font-bold tracking-wider">ÁREA 05</span>
+<h3 class="font-headline-md text-xl text-primary font-bold">Experimentação Tecnológica</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Instalações interativas, sensores, visão computacional, APIs conectadas e teste de modelos locais em hardware dedicado sem dependência de nuvem.
+            </p>
+</div>
+</div>
+<!-- Área 6: Projetos Autorais -->
+<div class="interactive-card p-7 rounded-3xl bg-surface-container-lowest border border-transparent hover:border-secondary/40 shadow-sm flex flex-col justify-between gap-6 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col gap-3">
+<div class="w-12 h-12 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<span class="material-symbols-outlined text-[28px]">stars</span>
+</div>
+<span class="font-label-sm text-xs text-secondary font-bold tracking-wider">ÁREA 06</span>
+<h3 class="font-headline-md text-xl text-primary font-bold">Projetos Autorais</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Incubação e desenvolvimento individual ou em grupo de propostas com identidade carioca, voltadas para impacto cultural, social ou econômico.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==============================================================
+       DIVISÓRIA 3: MASCOTE ROBÔ 03 (PATRULHA ULTRA-SUAVE EM LOOP CONTÍNUO)
+       ============================================================== -->
+<!-- ==========================================
+       SEÇÃO 5: A JORNADA (05) - 3 ETAPAS
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface/75 relative scroll-mt-20" id="jornada">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center gap-3 reveal-item revealed">
+<span class="px-3.5 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-xs font-bold uppercase tracking-wider">
+          Metodologia Pedagógica
+        </span>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+          A Jornada em 3 Etapas
+        </h2>
+<p class="font-body-md text-on-surface-variant">
+          Uma trilha desenhada para transformar curiosidade em capacidade de execução independente de novembro até março.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative reveal-item delay-100 revealed">
+<!-- Etapa 1 -->
+<div class="interactive-card p-8 rounded-3xl bg-surface-container-low border border-surface-container-highest hover:border-primary/40 hover:bg-surface-container-lowest relative flex flex-col justify-between shadow-sm cursor-pointer hover:shadow-xl transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-3xl font-bold font-headline-xl text-primary">01</span>
+<span class="px-3 py-1 rounded-full bg-primary text-white font-label-sm text-xs font-bold">FASE 1</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary font-bold mb-3">Formação</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Mergulho nos fundamentos teóricos e técnicos de Inteligência Artificial, letramento digital, engenharia de prompts, arquitetura de modelos e ferramentas operacionais.
+            </p>
+</div>
+<div class="pt-6 mt-6 border-t border-surface-container-highest/60">
+<span class="font-label-sm text-xs text-primary font-semibold">Foco: Capacitação técnica de base</span>
+</div>
+</div>
+<!-- Etapa 2 -->
+<div class="interactive-card interactive-card-orange p-8 rounded-3xl bg-surface-container-lowest border-2 border-secondary shadow-md relative flex flex-col justify-between cursor-pointer hover:shadow-2xl transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-3xl font-bold font-headline-xl text-secondary">02</span>
+<span class="px-3 py-1 rounded-full bg-secondary text-white font-label-sm text-xs font-bold">FASE 2</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary font-bold mb-3">Experimentação</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Laboratório prático intensivo, testes de hipóteses criativas, cruzamento de mídias (áudio, vídeo, código e texto) e colaboração ativa em equipes multidisciplinares.
+            </p>
+</div>
+<div class="pt-6 mt-6 border-t border-surface-container-highest/60">
+<span class="font-label-sm text-xs text-secondary font-semibold">Foco: Testes e exploração de linguagens</span>
+</div>
+</div>
+<!-- Etapa 3 -->
+<div class="interactive-card p-8 rounded-3xl bg-surface-container-low border border-surface-container-highest hover:border-purple-deep/40 hover:bg-surface-container-lowest relative flex flex-col justify-between shadow-sm cursor-pointer hover:shadow-xl transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-3xl font-bold font-headline-xl text-purple-deep">03</span>
+<span class="px-3 py-1 rounded-full bg-primary-container text-white font-label-sm text-xs font-bold">FASE 3</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary font-bold mb-3">Produção</h3>
+<p class="font-body-sm text-on-surface-variant leading-relaxed">
+              Finalização, refinamento e montagem dos projetos autorais para exibição pública no Demo Day e na Mostra Cultural aberta à sociedade civil e ao mercado.
+            </p>
+</div>
+<div class="pt-6 mt-6 border-t border-surface-container-highest/60">
+<span class="font-label-sm text-xs text-purple-deep font-semibold">Foco: Conclusão e exibição pública</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       SEÇÃO 6: TURMA PIONEIRA & PROJETOS (06) - COM APELIDOS DOS ALUNOS
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low/75 relative overflow-hidden scroll-mt-20" id="pioneiros">
+<div aria-hidden="true" class="animate-bg-robot-a pointer-events-none select-none absolute bottom-6 left-4 hidden lg:flex flex-col items-center opacity-25 dark:opacity-35 z-0 max-w-[160px]">
+  <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-purple-ultra/45 text-[10px] font-label-sm text-primary font-bold text-center shadow-md">
+    Explore os 3 módulos!
+  </div>
+  <svg class="w-24 h-24 drop-shadow-[0_0_18px_rgba(147,10,238,0.4)]" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="14" fill="#00b4d8" opacity="0.65" rx="22" ry="4"></ellipse>
+    <circle cx="50" cy="44" fill="#23163b" r="22" stroke="#930aee" stroke-width="2"></circle>
+    <circle cx="42" cy="42" fill="#00b4d8" r="3.5"></circle>
+    <circle cx="58" cy="42" fill="#00b4d8" r="3.5"></circle>
+    <path d="M40 68 L50 84 L60 68 Z" fill="#fd6912" opacity="0.8"></path>
+  </svg>
+</div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-item revealed">
+<div class="flex flex-col gap-3 max-w-2xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">workspace_premium</span>
+<span class="font-label-lg text-xs text-secondary uppercase font-bold tracking-widest">Hall de Destaque</span>
+</div>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+            Turma Pioneira &amp; Projetos
+          </h2>
+<p class="font-body-md text-on-surface-variant">
+            Reconhecimento aos integrantes da 1ª turma pioneira concluída com sucesso no Futuro Digital, sob mentoria e coordenação docente do professor <strong>Tiago Taurian</strong>.
+          </p>
+</div>
+<div class="p-3 rounded-2xl bg-surface-container-highest border border-surface-container-high flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[24px]">school</span>
+<div>
+<p class="font-label-md text-xs font-bold text-primary">Docência &amp; Mentoria</p>
+<p class="font-body-sm text-xs text-on-surface-variant">Professor Tiago Taurian</p>
+</div>
+</div>
+</div>
+<!-- Cards dos Alunos Pioneiros usando estritamente os apelidos -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-item delay-100 revealed">
+<!-- Gabe -->
+<div class="interactive-card border border-transparent hover:border-primary/40 p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary font-bold font-headline-sm transition-transform duration-300 group-hover:scale-105">
+              G
+            </div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-label-sm text-[11px] font-bold">
+              Pioneiro
+            </span>
+</div>
+<div>
+<h3 class="font-headline-md text-2xl text-primary font-bold">Gabe</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1">Turma Pioneira • Futuro Digital</p>
+</div>
+</div>
+<!-- Wkzix -->
+<div class="interactive-card border border-transparent hover:border-secondary/40 p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-secondary font-bold font-headline-sm transition-transform duration-300 group-hover:scale-105">
+              W
+            </div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-label-sm text-[11px] font-bold">
+              Pioneiro
+            </span>
+</div>
+<div>
+<h3 class="font-headline-md text-2xl text-primary font-bold">Wkzix</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1">Turma Pioneira • Futuro Digital</p>
+</div>
+</div>
+<!-- Bê Bruxo -->
+<div class="interactive-card border border-transparent hover:border-purple-ultra/40 p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-purple-ultra/15 flex items-center justify-center text-purple-ultra font-bold font-headline-sm transition-transform duration-300 group-hover:scale-105">
+              B
+            </div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-label-sm text-[11px] font-bold">
+              Pioneiro
+            </span>
+</div>
+<div>
+<h3 class="font-headline-md text-2xl text-primary font-bold">Bê Bruxo</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1">Turma Pioneira • Futuro Digital</p>
+</div>
+</div>
+<!-- Jeff -->
+<div class="interactive-card border border-transparent hover:border-primary/40 p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary font-bold font-headline-sm transition-transform duration-300 group-hover:scale-105">
+              J
+            </div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-primary font-label-sm text-[11px] font-bold">
+              Pioneiro
+            </span>
+</div>
+<div>
+<h3 class="font-headline-md text-2xl text-primary font-bold">Jeff</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1">Turma Pioneira • Futuro Digital</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==============================================================
+       DIVISÓRIA 4: MASCOTE ROBÔ 04 (PATRULHA ULTRA-SUAVE EM LOOP CONTÍNUO)
+       ============================================================== -->
+<!-- ==========================================
+       SEÇÃO 7: MOSTRA PÚBLICA & DEMO DAY (07)
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface/75 relative scroll-mt-20" id="mostra">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="p-8 md:p-14 rounded-3xl bg-gradient-to-br from-primary via-primary-container to-secondary text-white relative overflow-hidden shadow-2xl reveal-item revealed">
+<div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white font-label-sm text-xs font-bold uppercase tracking-wider">
+                Culminância Criativa
+              </span>
+<span class="px-3.5 py-1.5 rounded-full bg-secondary text-white font-label-sm text-xs font-bold uppercase tracking-wider">
+                Formato Híbrido (Presencial &amp; Online)
+              </span>
+</div>
+<h2 class="font-headline-xl text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+              Mostra Pública &amp; Demo Day
+            </h2>
+<p class="font-body-lg text-surface-bright/90 text-base md:text-lg leading-relaxed">
+              O encerramento do ciclo com a exibição de resultados no <strong>Centro Municipal de Artes Hélio Oiticica</strong>, no coração cultural do Rio. Um momento de encontro entre os criadores, a comunidade artística, curadores e entusiastas de tecnologia.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">museum</span>
+<h4 class="font-headline-sm text-base font-bold mt-1">Local Confirmado</h4>
+<p class="font-body-sm text-xs text-white/80 mt-0.5">Centro Municipal de Artes Hélio Oiticica • Praça Tiradentes, RJ</p>
+</div>
+<div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">cast</span>
+<h4 class="font-headline-sm text-base font-bold mt-1">Transmissão Híbrida</h4>
+<p class="font-body-sm text-xs text-white/80 mt-0.5">Exibição física com instalações imersivas e streaming online ao vivo</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-3 bg-white/10 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-white/20">
+<span class="font-label-md text-xs uppercase tracking-wider text-secondary-fixed font-bold">O Que É Apresentado:</span>
+<ul class="space-y-3 font-body-sm text-sm text-white/95">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">palette</span>
+<span><strong>Obras Digitais:</strong> artes visuais geradas e curadas pelos alunos</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">view_in_ar</span>
+<span><strong>Instalações Visuais:</strong> projeções mapeadas e arte interativa</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">forum</span>
+<span><strong>Narrativas Interativas:</strong> ficções dinâmicas e roteiros em IA</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">videocam</span>
+<span><strong>Experiências Audiovisuais:</strong> curtas e sonoridades sintéticas</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] shrink-0 mt-0.5">devices</span>
+<span><strong>Protótipos Culturais:</strong> ferramentas e soluções tecnológicas com impacto</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       SEÇÃO 8: IMPACTO & ALINHAMENTO ODS (08)
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low/75 relative scroll-mt-20" id="impacto">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center gap-3 reveal-item revealed">
+<span class="px-3.5 py-1 rounded-full bg-secondary-fixed text-secondary-container font-label-sm text-xs font-bold uppercase tracking-wider">
+          Agenda Global 2030
+        </span>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+          Impacto &amp; Alinhamento com as ODS
+        </h2>
+<p class="font-body-md text-on-surface-variant">
+          O Futuro Digital alinha suas diretrizes pedagógicas e comunitárias aos Objetivos de Desenvolvimento Sustentável da ONU confirmados oficialmente.
+        </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-item delay-100 revealed">
+<!-- ODS 4 -->
+<div class="interactive-card p-6 rounded-3xl bg-surface-container-lowest border border-surface-container-highest hover:border-[#c5192d]/50 shadow-sm flex items-start gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-[#c5192d] text-white flex items-center justify-center font-bold font-headline-sm shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            4
+          </div>
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider">ODS 4</span>
+<h3 class="font-headline-sm text-base text-primary font-bold mt-0.5">Educação de Qualidade</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Formação técnica de ponta, gratuita e acessível a estudantes e adultos sem distinção de renda.
+            </p>
+</div>
+</div>
+<!-- ODS 8 -->
+<div class="interactive-card p-6 rounded-3xl bg-surface-container-lowest border border-surface-container-highest hover:border-[#a21942]/50 shadow-sm flex items-start gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-[#a21942] text-white flex items-center justify-center font-bold font-headline-sm shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            8
+          </div>
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider">ODS 8</span>
+<h3 class="font-headline-sm text-base text-primary font-bold mt-0.5">Trabalho Decente e Crescimento Econômico</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Capacitação para profissões do presente e do futuro, estimulando autonomia produtiva e renda.
+            </p>
+</div>
+</div>
+<!-- ODS 9 -->
+<div class="interactive-card p-6 rounded-3xl bg-surface-container-lowest border border-surface-container-highest hover:border-[#f26a2e]/50 shadow-sm flex items-start gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-[#f26a2e] text-white flex items-center justify-center font-bold font-headline-sm shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            9
+          </div>
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider">ODS 9</span>
+<h3 class="font-headline-sm text-base text-primary font-bold mt-0.5">Indústria, Inovação e Infraestrutura</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Disseminação de tecnologia aberta, inovação agêntica e experimentação com modelos avançados.
+            </p>
+</div>
+</div>
+<!-- ODS 10 -->
+<div class="interactive-card p-6 rounded-3xl bg-surface-container-lowest border border-surface-container-highest hover:border-[#dd1367]/50 shadow-sm flex items-start gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-[#dd1367] text-white flex items-center justify-center font-bold font-headline-sm shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            10
+          </div>
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider">ODS 10</span>
+<h3 class="font-headline-sm text-base text-primary font-bold mt-0.5">Redução das Desigualdades</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Inclusão de faixas etárias variadas (15 a 50 anos) e acolhimento de perfis em vulnerabilidade socioeconômica.
+            </p>
+</div>
+</div>
+<!-- ODS 11 -->
+<div class="interactive-card p-6 rounded-3xl bg-surface-container-lowest border border-surface-container-highest hover:border-[#fd9d24]/50 shadow-sm flex items-start gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-[#fd9d24] text-white flex items-center justify-center font-bold font-headline-sm shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            11
+          </div>
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider">ODS 11</span>
+<h3 class="font-headline-sm text-base text-primary font-bold mt-0.5">Cidades e Comunidades Sustentáveis</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Valorização da cultura carioca, ocupação de espaços culturais municipais e soluções locais.
+            </p>
+</div>
+</div>
+<!-- ODS 17 -->
+<div class="interactive-card p-6 rounded-3xl bg-surface-container-lowest border border-surface-container-highest hover:border-[#19486a]/50 shadow-sm flex items-start gap-4 cursor-pointer hover:shadow-xl transition-all duration-300">
+<div class="w-14 h-14 rounded-2xl bg-[#19486a] text-white flex items-center justify-center font-bold font-headline-sm shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+            17
+          </div>
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider">ODS 17</span>
+<h3 class="font-headline-sm text-base text-primary font-bold mt-0.5">Parcerias e Meios de Implementação</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+              Articulação entre poder público, terceiro setor, patrocinadores e sociedade civil organizada.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       SEÇÃO 9: NA MÍDIA (09)
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface/75 relative scroll-mt-20" id="midia">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-item revealed">
+<div class="flex flex-col gap-2 max-w-2xl">
+<span class="font-label-lg text-xs text-secondary uppercase font-bold tracking-widest">Noticiário &amp; Imprensa</span>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+            Na Mídia
+          </h2>
+<p class="font-body-md text-on-surface-variant">
+            A repercussão do curso e dos projetos do Futuro Digital na imprensa do Rio de Janeiro.
+          </p>
+</div>
+</div>
+<!-- Destaque Rádio Tupi -->
+<div class="interactive-card p-8 md:p-10 rounded-3xl bg-surface-container-low border border-surface-container-highest shadow-sm flex flex-col md:flex-row items-center gap-8 reveal-item delay-100 revealed cursor-pointer">
+<div class="w-20 h-20 rounded-2xl bg-secondary flex items-center justify-center text-white shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[42px]">radio</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-secondary-container font-label-sm text-xs font-bold uppercase">
+              Rádio Tupi • Cobertura Exclusiva
+            </span>
+<span class="text-xs text-on-surface-variant font-medium">Imprensa Carioca</span>
+</div>
+<h3 class="font-headline-md text-xl md:text-2xl text-primary font-bold">
+            Formação gratuita de IA e Demo Day no Centro de Artes Hélio Oiticica ganham destaque
+          </h3>
+<p class="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed">
+            A matéria da Rádio Tupi ressaltou a democratização do conhecimento em Inteligência Artificial no município do Rio, destacando como o Futuro Digital prepara jovens e adultos da cidade para as novas linguagens tecnológicas culminando em mostra artística aberta ao grande público.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ==========================================
+       SEÇÃO 10: PERGUNTAS FREQUENTES SOBRE O CURSO (FAQ)
+       ========================================== -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low/75 relative overflow-hidden scroll-mt-20" id="faq">
+<div aria-hidden="true" class="animate-bg-robot-a pointer-events-none select-none absolute top-14 right-6 hidden lg:flex flex-col items-center opacity-25 dark:opacity-35 z-0 max-w-[160px]">
+  <div class="mb-1 px-2.5 py-1 rounded-full bg-[#120a1f]/90 border border-secondary/45 text-[10px] font-label-sm text-secondary font-bold text-center shadow-md">
+    Fale com a TauriaN IA!
+  </div>
+  <svg class="w-24 h-24 drop-shadow-[0_0_20px_rgba(253,105,18,0.4)]" fill="none" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+    <rect fill="#1b112e" height="38" rx="14" stroke="#fd6912" stroke-width="2" width="50" x="30" y="18"></rect>
+    <circle cx="46" cy="36" fill="#00b4d8" r="4"></circle>
+    <circle cx="64" cy="36" fill="#00b4d8" r="4"></circle>
+    <rect fill="#582c83" height="20" rx="6" width="32" x="39" y="60"></rect>
+    <path d="M30 46 Q14 62 34 76 M80 46 Q96 62 76 76" fill="none" stroke="#00b4d8" stroke-linecap="round" stroke-width="3"></path>
+  </svg>
+  <div class="-mt-4 px-2.5 py-1 rounded-xl bg-surface-container-highest/90 border border-secondary/50 shadow-lg">
+    <img alt class="h-5 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+  </div>
+</div>
+<div class="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="text-center mb-14 reveal-item revealed">
+<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary-fixed text-secondary-container font-label-sm text-xs font-bold uppercase tracking-wider mb-2">
+          Informações Técnicas &amp; Didáticas
+        </div>
+<h2 class="font-headline-xl text-3xl md:text-4xl text-primary font-bold tracking-tight">
+          Perguntas Frequentes sobre o Curso
+        </h2>
+<p class="font-body-md text-on-surface-variant mt-2 text-sm md:text-base">
+          Tire dúvidas sobre os conteúdos de Agentes de Inteligência Artificial, formato das aulas, período (nov. até março) e status das vagas.
+        </p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- FAQ 0: Vagas e Período da 1ª Turma -->
+<div class="faq-item rounded-2xl bg-surface-container-lowest shadow-sm border border-transparent hover:border-surface-container-highest transition-colors reveal-item delay-100 revealed">
+<button aria-expanded="false" class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none transition-colors" type="button">
+<span class="font-headline-sm text-base md:text-lg text-primary font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">lock</span>
+              As vagas estão abertas no momento? Qual é o período da turma?
+            </span>
+<span class="faq-icon material-symbols-outlined text-primary text-[24px] transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 text-body-md text-sm text-on-surface-variant leading-relaxed">
+<p>
+              <strong>As vagas estão atualmente fechadas.</strong> A primeira turma do curso <strong>Agentes de Inteligência Artificial</strong> acontece de <strong>novembro até março</strong>, na <strong>Casa da Juventude (Rua Camerino, 28 • Centro, RJ)</strong>, com 25 participantes.
+            </p>
+</div>
+</div>
+<!-- FAQ 1: Requisitos e Pré-requisitos -->
+<div class="faq-item rounded-2xl bg-surface-container-lowest shadow-sm border border-transparent hover:border-surface-container-highest transition-colors reveal-item delay-100 revealed">
+<button aria-expanded="false" class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none transition-colors" type="button">
+<span class="font-headline-sm text-base md:text-lg text-primary font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">code</span>
+              É necessário conhecimento avançado de programação prévio?
+            </span>
+<span class="faq-icon material-symbols-outlined text-primary text-[24px] transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 text-body-md text-sm text-on-surface-variant leading-relaxed">
+<p>
+              Não é exigido conhecimento aprofundado em código. O programa foi desenhado com metodologia progressiva: inicia com letramento digital e lógica contextual, avança para ferramentas no-code e low-code, e aprofunda gradualmente em orquestração de scripts em Python e frameworks de agentes (como CrewAI e LangGraph) de forma assistida e acessível.
+            </p>
+</div>
+</div>
+<!-- FAQ 2: Gratuidade -->
+<div class="faq-item rounded-2xl bg-surface-container-lowest shadow-sm border border-transparent hover:border-surface-container-highest transition-colors reveal-item delay-200 revealed">
+<button aria-expanded="false" class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none transition-colors" type="button">
+<span class="font-headline-sm text-base md:text-lg text-primary font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified</span>
+              A formação é inteiramente gratuita?
+            </span>
+<span class="faq-icon material-symbols-outlined text-primary text-[24px] transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 text-body-md text-sm text-on-surface-variant leading-relaxed">
+<p>
+<strong>Sim, o Futuro Digital é 100% gratuito.</strong> Não há cobrança de matrículas, mensalidades ou apostilas. O projeto é viabilizado com incentivo público da Prefeitura da Cidade do Rio de Janeiro via Lei Municipal de Incentivo à Cultura (Lei do ISS) e patrocínio do Grupo GSH Hemoterapia.
+            </p>
+</div>
+</div>
+<!-- FAQ 3: Estrutura dos Módulos -->
+<div class="faq-item rounded-2xl bg-surface-container-lowest shadow-sm border border-transparent hover:border-surface-container-highest transition-colors reveal-item delay-300 revealed">
+<button aria-expanded="false" class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none transition-colors" type="button">
+<span class="font-headline-sm text-base md:text-lg text-primary font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">view_module</span>
+              Como se dividem as aulas de novembro até março?
+            </span>
+<span class="faq-icon material-symbols-outlined text-primary text-[24px] transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 text-body-md text-sm text-on-surface-variant leading-relaxed">
+<p>
+              Ao longo do ciclo de <strong>novembro até março</strong>, os encontros são estruturados em 3 grandes fases pedagógicas: a Fase 1 (Formação Teórico-Prática de Fundamentos), a Fase 2 (Experimentação em Laboratório com difusão visual, áudio e automações) e a Fase 3 (Produção Autoral e Curadoria para a Mostra no Centro Hélio Oiticica).
+            </p>
+</div>
+</div>
+<!-- FAQ 4: Mostra e Certificação -->
+<div class="faq-item rounded-2xl bg-surface-container-lowest shadow-sm border border-transparent hover:border-surface-container-highest transition-colors reveal-item delay-100 revealed">
+<button aria-expanded="false" class="faq-toggle w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none transition-colors" type="button">
+<span class="font-headline-sm text-base md:text-lg text-primary font-bold flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">museum</span>
+              Como funciona a Mostra Pública no Centro Municipal Hélio Oiticica?
+            </span>
+<span class="faq-icon material-symbols-outlined text-primary text-[24px] transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content px-6 text-body-md text-sm text-on-surface-variant leading-relaxed">
+<p>
+              Todos os participantes desenvolvem um projeto final de autoria própria ou coletiva que é exibido publicamente no <strong>Centro Municipal de Artes Hélio Oiticica</strong>. A exposição conta com instalações interativas, peças de arte visual generativa, roteiros multimídia e protótipos funcionais com transmissão híbrida.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==========================================
+     RODAPÉ OFICIAL (INSTITUCIONAL E SEM CANAIS DE CONTATO/INSCRIÇÃO)
+     ========================================== -->
+<footer class="w-full bg-surface-container-low text-on-surface pt-16 pb-12 border-t border-surface-container-highest relative z-10">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<!-- Grid Institucional de Créditos Confirmados -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-surface-container-highest">
+<!-- Coluna Identidade com Logo Oficial -->
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="inline-flex items-center">
+<img alt="Futuro Digital Logo" class="h-10 w-auto object-contain fd-logo-adaptive" src="https://lh3.googleusercontent.com/aida/ALJJyrBBMERz4X4VgAl27OJjqfd6hEXVAHasyeVUhfbGEwxW8SWPZ1CuIl1YMu-XcvZkpBm_NVAtGGx9pH9VsUAg2BwbLZAQXcYhojrkhKWM7y158ZMq-jFfXn70n9d0Xjmr5kfMR6pW1bYpNTzxVKdMy81erzKKok_MN9yS4QqmEZj6Q7o_Dx3kZgciJ8funTvehYAE8XjZnVJ4njLPQhPqCnKgs1wdPJ7d4Kk4RFAarySmPDytFd5Omu6wZeA" data-stitch-original-src="1b287e4aff7c72df===../../uploads/logooficialfdlaranja-1-fc9395.png">
+</div>
+<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">
+          Laboratório de cultura digital e inteligência artificial na <strong>Casa da Juventude — Rua Camerino, 28, Centro, RJ</strong>. Curso Agentes de Inteligência Artificial.
+        </p>
+</div>
+<!-- Realização -->
+<div class="lg:col-span-3 flex flex-col gap-3">
+<h4 class="font-label-md text-xs text-secondary font-bold uppercase tracking-wider">Realização</h4>
+<ul class="space-y-1.5 font-body-sm text-xs text-on-surface-variant">
+<li class="font-bold text-primary">IGP Negócios de Impacto (Instituto Gas Petro)</li>
+<li>Equipe F3 Esporte e Cultura</li>
+<li>Visit Rio</li>
+<li>ISSO É Cultura</li>
+</ul>
+</div>
+<!-- Apoio Institucional -->
+<div class="lg:col-span-3 flex flex-col gap-3">
+<h4 class="font-label-md text-xs text-secondary font-bold uppercase tracking-wider">Apoio Institucional</h4>
+<ul class="space-y-1.5 font-body-sm text-xs text-on-surface-variant">
+<li class="font-bold text-primary">Prefeitura da Cidade do Rio de Janeiro</li>
+<li>Secretaria Municipal de Cultura</li>
+<li>Secretaria Especial da Juventude Carioca (JUVRIO)</li>
+</ul>
+</div>
+<!-- Patrocínio -->
+<div class="lg:col-span-2 flex flex-col gap-3">
+<h4 class="font-label-md text-xs text-secondary font-bold uppercase tracking-wider">Patrocínio</h4>
+<p class="font-body-sm text-xs font-bold text-primary">
+          Grupo GSH Hemoterapia
+        </p>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-snug">
+          Lei Municipal de Incentivo à Cultura (Lei do ISS).
+        </p>
+</div>
+</div>
+<!-- Sub-rodapé com Direitos -->
+<div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="font-label-md text-xs text-on-surface-variant text-center md:text-left">
+        © 2025 Futuro Digital • &#34;O futuro é de quem cria.&#34; • Agentes de Inteligência Artificial.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-4 font-label-md text-xs text-on-surface-variant">
+<span>Rio de Janeiro, RJ</span>
+<span>•</span>
+<span>1ª Turma: Nov. até Março</span>
+<span>•</span>
+<span>Vagas Fechadas</span>
+<span>•</span>
+<span>100% Gratuito</span>
+<span>•</span>
+<span>15 a 50 Anos</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- JAVASCRIPT: Accordions, Reveal e Simulador de Agentes Interativo -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Scroll Reveal Observer para animação suave
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('revealed'));
+    }
+
+    // 2. Interactive FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const toggleBtn = item.querySelector('.faq-toggle');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = content.classList.contains('open');
+
+        faqItems.forEach(otherItem => {
+          const otherContent = otherItem.querySelector('.faq-content');
+          const otherIcon = otherItem.querySelector('.faq-icon');
+          const otherBtn = otherItem.querySelector('.faq-toggle');
+          if (otherContent) otherContent.classList.remove('open');
+          if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          content.classList.add('open');
+          icon.style.transform = 'rotate(180deg)';
+          toggleBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // 3. Interactive Agent Simulation Buttons
+    const terminalOutput = document.getElementById('terminal-output');
+    const statusLabel = document.getElementById('agent-status-label');
+    const btnVisual = document.getElementById('btn-agent-art');
+    const btnData = document.getElementById('btn-agent-data');
+
+    function runAgentSimulation(type) {
+      if (!statusLabel || !terminalOutput) return;
+
+      statusLabel.className = "px-2.5 py-0.5 rounded-full bg-secondary/20 text-secondary text-[11px] font-bold";
+      statusLabel.textContent = "Status: Executando Mini-Serviço...";
+
+      if (type === 'visual') {
+        terminalOutput.innerHTML = `
+          <p class="text-cyan-glow">> [Agente Drone #01] Inicializando pipeline de Difusão Latente & ControlNet...</p>
+          <p class="text-white/80">> [Etapa 1/3] Sintetizando matriz de estilo: Paisagem Sonora do Hélio Oiticica...</p>
+          <p class="text-orange-brand">> [Etapa 2/3] Agente #03 ajustando luminâncias e prompt embeddings...</p>
+          <p class="text-green-400 font-bold">> [Concluído] 4 variações de arte digital geradas e indexadas no laboratório com sucesso!</p>
+        `;
+      } else {
+        terminalOutput.innerHTML = `
+          <p class="text-cyan-glow">> [Agente Drone #02] Iniciando varredura RAG na base de dados de criação...</p>
+          <p class="text-white/80">> [Etapa 1/3] Indexando 1.250 nós de conhecimento cultural e parâmetros paramétricos...</p>
+          <p class="text-purple-ultra">> [Etapa 2/3] Assistente #03 integrando workflow automatizado com LangGraph...</p>
+          <p class="text-green-400 font-bold">> [Concluído] Pipeline executado em 142ms. Enxame de agentes em prontidão operacional!</p>
+        `;
+      }
+
+      setTimeout(() => {
+        statusLabel.className = "px-2.5 py-0.5 rounded-full bg-green-500/20 text-green-400 text-[11px] font-bold";
+        statusLabel.textContent = "Status: Tarefa Finalizada com Êxito";
+      }, 700);
+    }
+
+    if (btnVisual) {
+      btnVisual.addEventListener('click', () => runAgentSimulation('visual'));
+    }
+    if (btnData) {
+      btnData.addEventListener('click', () => runAgentSimulation('data'));
+    }
+
+    // 4. Alternância Tema Escuro (padrão) / Tema Claro
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeToggleIcon = document.getElementById('theme-toggle-icon');
+    const themeToggleLabel = document.getElementById('theme-toggle-label');
+    const rootEl = document.documentElement;
+
+    function syncThemeUI() {
+      const isDark = rootEl.classList.contains('dark');
+      if (themeToggleIcon) themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      if (themeToggleLabel) themeToggleLabel.textContent = isDark ? 'Claro' : 'Escuro';
+    }
+
+    if (themeToggleBtn) {
+      syncThemeUI();
+      themeToggleBtn.addEventListener('click', () => {
+        rootEl.classList.toggle('dark');
+        syncThemeUI();
+      });
+    }
+
+    // 5. Scroll Progress Bar, Scroll-Spy & Botão Voltar ao Topo
+    const scrollProgress = document.getElementById('scroll-progress');
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    const navLinks = document.querySelectorAll('#main-nav .nav-link');
+    const trackedSections = Array.from(navLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function handleScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (scrollProgress) scrollProgress.style.width = progress + '%';
+
+      if (backToTopBtn) {
+        if (scrollTop > 420) {
+          backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+          backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }
+
+      let activeId = '';
+      for (const sec of trackedSections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160) activeId = '#' + sec.id;
+      }
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === activeId;
+        link.classList.toggle('text-primary', isActive);
+        link.classList.toggle('font-bold', isActive);
+        link.classList.toggle('bg-primary-fixed/40', isActive);
+        link.classList.toggle('text-on-surface-variant', !isActive);
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // 6. Animação de Abertura Interativa: Robô Acenando + Resposta + Despedida
+    const welcomeOverlay = document.getElementById('welcome-intro-overlay');
+    const welcomeReplyBtn = document.getElementById('welcome-reply-btn');
+    const welcomeSpeechText = document.getElementById('welcome-speech-text');
+    const welcomeStatusText = document.getElementById('welcome-status-text');
+    const skipIntroBtn = document.getElementById('skip-intro-btn');
+    let introDismissed = false;
+
+    function dismissWelcomeIntro() {
+      if (introDismissed) return;
+      introDismissed = true;
+      if (welcomeOverlay) {
+        welcomeOverlay.classList.add('intro-hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (welcomeOverlay) {
+      if (welcomeReplyBtn) {
+        welcomeReplyBtn.addEventListener('click', () => {
+          welcomeReplyBtn.disabled = true;
+          welcomeReplyBtn.classList.add('opacity-75', 'pointer-events-none');
+          if (welcomeSpeechText) {
+            welcomeSpeechText.innerHTML = 'Com certeza! Até logo e boa descoberta pelo Futuro Digital! <span class="material-symbols-outlined text-[18px] text-secondary">rocket_launch</span>';
+          }
+          if (welcomeStatusText) {
+            welcomeStatusText.textContent = 'Redirecionando você para o site do Futuro Digital...';
+          }
+          setTimeout(dismissWelcomeIntro, 1500);
+        });
+      }
+      if (skipIntroBtn) {
+        skipIntroBtn.addEventListener('click', dismissWelcomeIntro);
+      }
+    }
+
+    // 7. Seletor de Módulos do Cronograma Oficial (2026 - 2027)
+    const scheduleTabs = document.querySelectorAll('.schedule-tab');
+    const schedulePanels = document.querySelectorAll('.schedule-panel');
+    if (scheduleTabs.length && schedulePanels.length) {
+      scheduleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-module');
+          scheduleTabs.forEach((t) => {
+            t.classList.remove('active', 'bg-secondary', 'text-white', 'shadow-md');
+            if (t.getAttribute('data-module') === 'all') {
+              t.classList.add('bg-primary/10', 'text-primary');
+            } else {
+              t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+            }
+          });
+          tab.classList.add('active', 'bg-secondary', 'text-white', 'shadow-md');
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'bg-primary/10', 'text-primary');
+
+          schedulePanels.forEach((panel) => {
+            if (target === 'all' || panel.getAttribute('data-module-panel') === target) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+    }
+  });
+</script>
+<button aria-label="Voltar ao topo" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-secondary hover:bg-orange-deep text-white font-label-sm text-xs font-bold shadow-xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer active:scale-95" id="back-to-top-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+<span class="hidden sm:inline">Topo</span>
+</button>
+
+<!-- IA TAURIAN: BOTÃO FLUTUANTE & PAINEL INTERATIVO COM BASE DE CONHECIMENTO VASTA -->
+<div class="fixed bottom-6 left-6 z-50 flex flex-col items-start gap-3">
+  <!-- Painel de Chat TauriaN -->
+  <div aria-hidden="true" class="hidden w-[340px] sm:w-[400px] max-w-[calc(100vw-3rem)] rounded-3xl bg-surface-container-lowest border border-cyan-glow/40 shadow-[0_24px_60px_-12px_rgba(0,180,216,0.35)] overflow-hidden flex-col" id="taurian-chat-panel">
+    <!-- Header TauriaN -->
+    <div class="p-4 bg-gradient-to-r from-[#1b0b33] via-[#2b1348] to-[#0b2736] text-white flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-cyan-glow/20 border border-cyan-glow/50 flex items-center justify-center relative">
+          <span class="material-symbols-outlined text-cyan-glow text-[22px]">smart_toy</span>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h4 class="font-headline-sm text-sm font-bold text-white leading-none">TauriaN IA</h4>
+            <span class="px-2 py-0.5 rounded-full bg-cyan-glow/20 text-cyan-glow text-[10px] font-bold">v2.0 • Base Vasta</span>
+          </div>
+          <p class="text-[11px] text-white/75 mt-1">Assistente Oficial do Futuro Digital</p>
+        </div>
+      </div>
+      <button aria-label="Fechar TauriaN" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-white/80 hover:text-white cursor-pointer transition-colors" id="taurian-close-btn" type="button">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <!-- Mensagens -->
+    <div class="p-4 space-y-3 h-72 overflow-y-auto bg-surface-container-low text-xs md:text-sm" id="taurian-messages">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+        </div>
+        <div class="p-3 rounded-2xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant/40 text-on-surface leading-relaxed shadow-sm">
+          Olá! Eu sou a <strong>TauriaN</strong>, a inteligência artificial do <strong>Futuro Digital</strong>. Minha base de conhecimento cobre todo o curso <em>Agentes de Inteligência Artificial</em>, endereço, datas, módulos, pioneiros e conceitos técnicos de IA (LLMs, RAG, LangGraph, CrewAI, Difusão e muito mais). O que você quer saber?
+        </div>
+      </div>
+    </div>
+    <!-- Sugestões Rápidas -->
+    <div class="px-3 py-2 bg-surface-container border-t border-outline-variant/30 flex flex-wrap gap-1.5" id="taurian-suggestions">
+      <button class="taurian-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed text-primary text-[11px] font-semibold border border-outline-variant/50 cursor-pointer transition-colors" data-q="Onde fica o curso?" type="button">📍 Onde fica?</button>
+      <button class="taurian-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed text-primary text-[11px] font-semibold border border-outline-variant/50 cursor-pointer transition-colors" data-q="Quais são os módulos do curso?" type="button">📚 Módulos</button>
+      <button class="taurian-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed text-primary text-[11px] font-semibold border border-outline-variant/50 cursor-pointer transition-colors" data-q="As vagas estão abertas e quando acontece?" type="button">📅 Vagas e datas</button>
+      <button class="taurian-chip px-2.5 py-1 rounded-full bg-surface-container-lowest hover:bg-primary-fixed text-primary text-[11px] font-semibold border border-outline-variant/50 cursor-pointer transition-colors" data-q="O que são Agentes de IA e LangGraph?" type="button">🤖 Agentes &amp; RAG</button>
+    </div>
+    <!-- Input -->
+    <form class="p-3 bg-surface-container-lowest border-t border-outline-variant/40 flex items-center gap-2" id="taurian-form">
+      <input autocomplete="off" class="flex-1 px-3.5 py-2 rounded-xl bg-surface-container-low border border-outline-variant/60 text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-cyan-glow" id="taurian-input" placeholder="Pergunte qualquer coisa à TauriaN..." type="text">
+      <button aria-label="Enviar pergunta à TauriaN" class="px-3.5 py-2 rounded-xl bg-secondary hover:bg-orange-deep text-white font-bold text-xs flex items-center gap-1 cursor-pointer transition-all active:scale-95" type="submit">
+        <span class="material-symbols-outlined text-[18px]">send</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Botão Launcher TauriaN -->
+  <button aria-expanded="false" class="btn-glow-purple inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#1b0b33] hover:bg-[#2b1348] text-white border border-cyan-glow/50 shadow-[0_10px_28px_-4px_rgba(0,180,216,0.4)] cursor-pointer transition-all active:scale-95" id="taurian-toggle-btn" type="button">
+    <span class="relative flex h-3 w-3">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-glow opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-glow"></span>
+    </span>
+    <span class="font-headline-sm text-xs md:text-sm font-bold tracking-tight">TauriaN IA</span>
+    <span class="hidden sm:inline px-2 py-0.5 rounded-full bg-secondary text-[10px] font-bold uppercase">Pergunte</span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const taurianBtn = document.getElementById('taurian-toggle-btn');
+    const taurianPanel = document.getElementById('taurian-chat-panel');
+    const taurianClose = document.getElementById('taurian-close-btn');
+    const taurianForm = document.getElementById('taurian-form');
+    const taurianInput = document.getElementById('taurian-input');
+    const taurianMessages = document.getElementById('taurian-messages');
+    const taurianChips = document.querySelectorAll('.taurian-chip');
+
+    const TAURIAN_KB = [
+      {
+        keys: ['taurian', 'quem e voce', 'quem é você', 'sua funcao', 'seu nome', 'ia do site'],
+        answer: 'Eu sou a <strong>TauriaN</strong>, a inteligência artificial oficial do <strong>Futuro Digital</strong>! Meu nome homenageia a coordenação docente do projeto e minha base de conhecimento reúne tudo sobre o curso <em>Agentes de Inteligência Artificial</em>, metodologia, logística no Centro do RJ e arquitetura técnica de IA moderna.'
+      },
+      {
+        keys: ['onde', 'local', 'endereco', 'endereço', 'camerino', 'casa da juventude', 'centro', 'lugar', 'chegar'],
+        answer: 'O curso acontece na <strong>Casa da Juventude</strong>, localizada na <strong>Rua Camerino, 28 — Centro, Rio de Janeiro (RJ)</strong>. Já a Mostra Pública &amp; Demo Day de encerramento é realizada no <strong>Centro Municipal de Artes Hélio Oiticica</strong> (Praça Tiradentes, RJ), em formato híbrido.'
+      },
+      {
+        keys: ['vaga', 'vagas', 'inscricao', 'inscrição', 'aberto', 'aberta', 'fechado', 'fechada', 'matricular', 'entrar'],
+        answer: 'Atualmente <strong>as vagas estão fechadas</strong>. A primeira turma do curso <strong>Agentes de Inteligência Artificial</strong> conta com 25 participantes e acontece no ciclo de <strong>novembro até março</strong>.'
+      },
+      {
+        keys: ['data', 'quando', 'duracao', 'duração', 'novembro', 'marco', 'março', 'meses', 'periodo', 'período', 'encontros'],
+        answer: 'A primeira turma dura de <strong>novembro até março</strong>, com encontros semanais (32 encontros no ciclo completo) divididos em três etapas: <strong>Formação</strong>, <strong>Experimentação</strong> e <strong>Produção</strong>.'
+      },
+      {
+        keys: ['gratuito', 'gratuita', 'preco', 'preço', 'valor', 'custa', 'pagar', 'mensalidade', 'idade', 'anos', 'quem pode'],
+        answer: 'O curso é <strong>100% gratuito</strong> — não há cobrança de matrícula, mensalidade nem material. O público-alvo são jovens e adultos de <strong>15 a 50 anos</strong> interessados em tecnologia, arte e cultura digital.'
+      },
+      {
+        keys: ['modulo', 'módulo', 'modulos', 'módulos', 'aprender', 'conteudo', 'conteúdo', 'grade', 'ementa', 'curso'],
+        answer: 'O curso <strong>Agentes de Inteligência Artificial</strong> tem 3 módulos principais:<br><strong>01. Fundamentos de IA:</strong> Redes neurais, LLMs, engenharia de prompts contextual e ética.<br><strong>02. Agentes Autônomos:</strong> Arquiteturas multiagente, memória semântica (RAG) e raciocínio ReAct.<br><strong>03. Workflows &amp; Automação:</strong> Integração com APIs, no-code/low-code e publicação prática.'
+      },
+      {
+        keys: ['pioneiro', 'pioneiros', 'turma 1', 'primeira turma', 'alunos', 'gabe', 'wkzix', 'bruxo', 'jeff', 'tiago', 'professor'],
+        answer: 'A Turma Pioneira do Futuro Digital é formada por <strong>Gabe</strong>, <strong>Wkzix</strong>, <strong>Bê Bruxo</strong> e <strong>Jeff</strong>, sob docência e mentoria do professor <strong>Tiago Taurian</strong>.'
+      },
+      {
+        keys: ['laboratorio', 'laboratório', 'areas', 'áreas', 'experimento', 'imagem', 'audio', 'audiovisual', 'narrativa', 'design'],
+        answer: 'O Laboratório de Criação possui <strong>6 áreas de experimentação</strong>: 1) Imagens com IA (Difusão &amp; ControlNet), 2) Narrativas Digitais, 3) Produção Audiovisual, 4) Design Generativo, 5) Experimentação Tecnológica (visão computacional e modelos locais) e 6) Projetos Autorais.'
+      },
+      {
+        keys: ['mostra', 'demo day', 'exposicao', 'exposição', 'oiticica', 'helio', 'hélio', 'final', 'projeto final'],
+        answer: 'A culminância do curso é a <strong>Mostra Pública &amp; Demo Day</strong> no <strong>Centro Municipal de Artes Hélio Oiticica</strong> (Praça Tiradentes, RJ), em formato híbrido (presencial + streaming), exibindo obras digitais, instalações interativas, narrativas, audiovisual e protótipos culturais.'
+      },
+      {
+        keys: ['ods', 'onu', 'sustentavel', 'sustentável', 'impacto', 'social'],
+        answer: 'O Futuro Digital é alinhado a <strong>6 ODS da ONU</strong>: ODS 4 (Educação de Qualidade), ODS 8 (Trabalho Decente), ODS 9 (Inovação e Infraestrutura), ODS 10 (Redução das Desigualdades), ODS 11 (Cidades Sustentáveis) e ODS 17 (Parcerias).'
+      },
+      {
+        keys: ['patrocinio', 'patrocínio', 'apoio', 'realizacao', 'realização', 'prefeitura', 'gsh', 'iss', 'igp', 'tupi', 'radio', 'rádio'],
+        answer: 'Realização: <strong>IGP Negócios de Impacto (Instituto Gas Petro)</strong>, Equipe F3 Esporte e Cultura, Visit Rio e ISSO É Cultura. Apoio institucional: <strong>Prefeitura do Rio</strong>, Secretaria Municipal de Cultura e JUVRIO. Patrocínio: <strong>Grupo GSH Hemoterapia</strong> via Lei do ISS. O projeto também foi destaque na <strong>Rádio Tupi</strong>.'
+      },
+      {
+        keys: ['agente', 'agentes', 'autonomo', 'autônomo', 'multiagente', 'langgraph', 'crewai', 'react', 'rag', 'chromadb', 'llm', 'prompt', 'programar', 'codigo', 'código', 'python'],
+        answer: '<strong>Agentes de IA</strong> são sistemas capazes de perceber contexto, planejar em etapas (como no padrão <em>ReAct</em>), consultar bases externas via <strong>RAG</strong> (ex.: ChromaDB com embeddings vetoriais) e usar ferramentas/APIs. No curso, exploramos desde no-code até orquestração em <strong>Python</strong> com <strong>LangGraph</strong> e <strong>CrewAI</strong> — sem exigir programação avançada prévia!'
+      },
+      {
+        keys: ['tema', 'escuro', 'claro', 'dark', 'light', 'cor', 'visual'],
+        answer: 'Você pode alternar entre o <strong>Tema Escuro</strong> (padrão) e o <strong>Tema Claro</strong> a qualquer momento pelo botão no canto superior direito do cabeçalho!'
+      }
+    ];
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function queryTaurian(question) {
+      const q = normalizeText(question);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      for (const entry of TAURIAN_KB) {
+        let score = 0;
+        for (const k of entry.keys) {
+          const nk = normalizeText(k);
+          if (q.includes(nk)) score += nk.length > 5 ? 3 : 2;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = entry;
+        }
+      }
+
+      if (bestMatch && bestScore > 0) {
+        return bestMatch.answer;
+      }
+
+      return 'Boa pergunta! Na minha base do <strong>Futuro Digital</strong>, posso te detalhar o curso <strong>Agentes de Inteligência Artificial</strong> (Casa da Juventude, Rua Camerino, 28 • Centro, RJ), o período da 1ª turma (<strong>novembro até março</strong>, vagas fechadas), os 3 módulos, a Turma Pioneira, a Mostra no Centro Hélio Oiticica ou conceitos técnicos como <em>LLMs, RAG, LangGraph e CrewAI</em>. Sobre qual desses pontos você quer saber mais?';
+    }
+
+    function appendMessage(html, isUser) {
+      if (!taurianMessages) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = isUser ? 'flex justify-end' : 'flex items-start gap-2.5';
+      if (isUser) {
+        wrapper.innerHTML = `<div class="px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-secondary text-white max-w-[85%] leading-relaxed shadow-sm">${html}</div>`;
+      } else {
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+          </div>
+          <div class="p-3 rounded-2xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant/40 text-on-surface leading-relaxed shadow-sm max-w-[85%]">${html}</div>
+        `;
+      }
+      taurianMessages.appendChild(wrapper);
+      taurianMessages.scrollTop = taurianMessages.scrollHeight;
+    }
+
+    function toggleTaurian(forceOpen) {
+      if (!taurianPanel || !taurianBtn) return;
+      const isHidden = taurianPanel.classList.contains('hidden');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+      taurianPanel.classList.toggle('hidden', !shouldOpen);
+      taurianPanel.classList.toggle('flex', shouldOpen);
+      taurianPanel.setAttribute('aria-hidden', String(!shouldOpen));
+      taurianBtn.setAttribute('aria-expanded', String(shouldOpen));
+      if (shouldOpen && taurianInput) taurianInput.focus();
+    }
+
+    if (taurianBtn) taurianBtn.addEventListener('click', () => toggleTaurian());
+    if (taurianClose) taurianClose.addEventListener('click', () => toggleTaurian(false));
+
+    function submitQuestion(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      const safeUserText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      appendMessage(safeUserText, true);
+      setTimeout(() => {
+        appendMessage(queryTaurian(text), false);
+      }, 220);
+    }
+
+    if (taurianForm) {
+      taurianForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!taurianInput) return;
+        submitQuestion(taurianInput.value);
+        taurianInput.value = '';
+      });
+    }
+
+    taurianChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const q = chip.getAttribute('data-q') || chip.textContent;
+        submitQuestion(q);
+      });
+    });
+  });
+</script>
+
+</body></html>

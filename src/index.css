@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: var(--surface);
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-primary-container: #582c83;
+  --color-purple-ultra: #930aee;
+  --color-purple-deep: var(--purple-deep);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-secondary: var(--secondary);
+  --color-orange-brand: #ff853e;
+  --color-orange-deep: #d04400;
+  --color-secondary-container: var(--secondary-container);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-secondary-fixed-dim: #ffb59c;
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: #004959;
+  --color-cyan-glow: #00b4d8;
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+}
+
+:root {
+  --surface: #fef7ff;
+  --background: #fef7ff;
+  --primary: #40106b;
+  --purple-deep: #582c83;
+  --primary-fixed: #f0dbff;
+  --primary-fixed-dim: #ddb8ff;
+  --secondary: #fd6912;
+  --secondary-container: #a63500;
+  --secondary-fixed: #ffdbcf;
+  --tertiary: #00313d;
+  --surface-dim: #e1d6ef;
+  --surface-bright: #fef7ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f9f1ff;
+  --surface-container: #f4eaff;
+  --surface-container-high: #efe4fd;
+  --surface-container-highest: #e9def8;
+  --on-surface: #1e182a;
+  --on-surface-variant: #4b4450;
+  --outline: #7d7481;
+  --outline-variant: #cec3d2;
+}
+
+html.dark {
+  --surface: #0b0614;
+  --background: #0b0614;
+  --primary: #eedbff;
+  --purple-deep: #c084fc;
+  --primary-fixed: #2b1348;
+  --primary-fixed-dim: #3d1c63;
+  --secondary: #ff7b2e;
+  --secondary-container: #ffb59c;
+  --secondary-fixed: #3d1807;
+  --tertiary: #4cd6fb;
+  --surface-dim: #07040d;
+  --surface-bright: #160e26;
+  --surface-container-lowest: #160e26;
+  --surface-container-low: #110a1e;
+  --surface-container: #1b112e;
+  --surface-container-high: #23163b;
+  --surface-container-highest: #2e1d4d;
+  --on-surface: #f5eeff;
+  --on-surface-variant: #c4b5d6;
+  --outline: #8d7ca3;
+  --outline-variant: #3b2a57;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overscroll-behavior-y: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, .font-headline {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+.font-headline {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+html.dark .bg-primary-solid {
+  background-color: #6b21a8;
+  color: #ffffff;
+}
+
+.fd-logo-adaptive {
+  transition: filter 0.3s ease;
+}
+
+html.dark .fd-logo-adaptive {
+  filter: invert(1) hue-rotate(180deg) saturate(1.25) brightness(1.08);
+}
+
+@keyframes bgRobotFloatA {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-3deg); }
+  50% { transform: translate3d(40px, 16px, 0) rotate(2deg); }
+}
+
+@keyframes bgRobotFloatB {
+  0%, 100% { transform: translate3d(0px, 0px, 0) rotate(3deg); }
+  50% { transform: translate3d(-40px, -18px, 0) rotate(-2deg); }
+}
+
+@keyframes robotWaveArm {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-20deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-16deg); }
+  80% { transform: rotate(4deg); }
+}
+
+@keyframes robotGentleBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-bg-robot-a {
+  animation: bgRobotFloatA 18s ease-in-out infinite;
+}
+
+.animate-bg-robot-b {
+  animation: bgRobotFloatB 21s ease-in-out infinite;
+}
+
+.animate-robot-wave {
+  transform-origin: 81px 70px;
+  animation: robotWaveArm 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-robot-bob {
+  animation: robotGentleBob 3.2s ease-in-out infinite;
+}
+
+.btn-glow-orange {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-glow-orange:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -4px rgba(253, 105, 18, 0.45), 0 0 18px rgba(255, 133, 62, 0.35);
+}
+.btn-glow-orange:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-glow-purple {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-glow-purple:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -4px rgba(88, 44, 131, 0.4), 0 0 18px rgba(147, 10, 238, 0.3);
+}
+.btn-glow-purple:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.interactive-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+.interactive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -6px rgba(64, 16, 107, 0.14), 0 6px 16px rgba(253, 105, 18, 0.08);
+}
+
+.terminal-glow {
+  box-shadow: 0 0 25px rgba(0, 180, 216, 0.18), inset 0 0 20px rgba(88, 44, 131, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bg-robot-a,
+  .animate-bg-robot-b,
+  .animate-robot-wave,
+  .animate-robot-bob,
+  .interactive-card,
+  .btn-glow-orange,
+  .btn-glow-purple {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Futuro Digital — Agentes de IA",
+  "description": "Prévia redesenhada da página oficial do curso gratuito Agentes de Inteligência Artificial na Casa da Juventude (Centro, RJ).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
