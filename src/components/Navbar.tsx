@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Lock, Menu, Moon, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import { OFFICIAL_LOGO_URL } from '../data/courseData';
 
@@ -12,8 +12,12 @@ const NAV_LINKS = [
   { label: 'O Projeto', href: '#projeto' },
   { label: 'Curso & Módulos', href: '#curso-ia' },
   { label: 'Cronograma', href: '#cronograma' },
+  { label: 'Laboratório', href: '#laboratorio' },
   { label: 'Simulador', href: '#simulador' },
+  { label: 'Jogo IA', href: '#jogo' },
+  { label: 'Metodologia', href: '#jornada' },
   { label: 'Pioneiros', href: '#pioneiros' },
+  { label: 'Mostra', href: '#mostra' },
   { label: 'FAQ', href: '#faq' },
 ];
 
@@ -44,20 +48,20 @@ export function Navbar({ isDark, onToggleTheme, onOpenWaitlist }: NavbarProps) {
           </div>
         </a>
 
-        {/* Navegação Desktop Enxuta (6 links principais) */}
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-1">
+        {/* Todas as 9 opções originais do menu desktop */}
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="font-medium text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all px-3 py-1.5 rounded-lg text-[13px] whitespace-nowrap"
+              className="font-medium text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-all px-2 xl:px-2.5 py-1.5 rounded-lg text-[12px] whitespace-nowrap"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Ações: Tema, Lista de Espera e Menu Mobile */}
+        {/* Ações originais + Lista de Espera + Menu Mobile */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -72,16 +76,19 @@ export function Navbar({ isDark, onToggleTheme, onOpenWaitlist }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenWaitlist}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary hover:bg-orange-deep text-white text-xs font-bold uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap shadow-sm"
+            title="1ª Turma com vagas fechadas — Clique para entrar na Lista de Espera"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-highest hover:bg-secondary hover:text-white hover:border-secondary border border-outline-variant/70 text-on-surface-variant text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap"
           >
-            Lista de Espera
+            <Lock className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Vagas Fechadas</span>
+            <span className="sm:hidden">Espera</span>
           </button>
 
           <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/10 border border-secondary/25 text-secondary text-xs font-bold uppercase tracking-wider whitespace-nowrap">
             100% Gratuito
           </span>
 
-          {/* Botão Hambúrguer Mobile (Melhoria primordial para celular) */}
+          {/* Botão Hambúrguer Mobile */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -94,10 +101,10 @@ export function Navbar({ isDark, onToggleTheme, onOpenWaitlist }: NavbarProps) {
         </div>
       </div>
 
-      {/* Gaveta Mobile Funcional */}
+      {/* Gaveta Mobile com todas as 9 opções */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-surface-container-highest bg-surface px-4 py-4 space-y-2 shadow-xl">
-          <nav aria-label="Menu mobile" className="flex flex-col gap-1">
+        <div className="lg:hidden border-t border-surface-container-highest bg-surface px-4 py-4 space-y-2 shadow-xl max-h-[75vh] overflow-y-auto">
+          <nav aria-label="Menu mobile" className="grid grid-cols-2 gap-1.5">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -109,6 +116,16 @@ export function Navbar({ isDark, onToggleTheme, onOpenWaitlist }: NavbarProps) {
               </a>
             ))}
           </nav>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenWaitlist();
+            }}
+            className="w-full mt-2 py-2.5 px-4 rounded-xl bg-secondary text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            Entrar na Lista de Espera
+          </button>
         </div>
       )}
     </header>

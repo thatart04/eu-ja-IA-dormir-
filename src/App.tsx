@@ -6,6 +6,7 @@ import {
   Cast,
   CheckCircle2,
   ChevronDown,
+  Compass,
   Cpu,
   Film,
   FlaskConical,
@@ -27,10 +28,12 @@ import {
   Video,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { AiGameSection } from './components/AiGameSection';
 import { Navbar } from './components/Navbar';
 import { TaurianAssistant } from './components/TaurianAssistant';
 import { VisualSimulator } from './components/VisualSimulator';
 import { WaitlistModal } from './components/WaitlistSection';
+import { WelcomeIntroPanel } from './components/WelcomeIntroPanel';
 import {
   COURSE_PILLARS,
   FAQ_ITEMS,
@@ -91,6 +94,7 @@ function LabIcon({ name }: { name: 'image' | 'book' | 'film' | 'pen' | 'terminal
 
 export default function App() {
   const [isDark, setIsDark] = useState(true);
+  const [showIntroPanel, setShowIntroPanel] = useState(true);
   const [selectedSchedule, setSelectedSchedule] = useState<number | 'all'>(1);
   const [openFaq, setOpenFaq] = useState<string | null>('vagas');
   const [waitlistOpen, setWaitlistOpen] = useState(false);
@@ -115,6 +119,15 @@ export default function App() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen relative overflow-x-hidden">
+      {showIntroPanel && (
+        <WelcomeIntroPanel
+          onDismiss={() => {
+            setShowIntroPanel(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      )}
+
       {/* Apenas 2 robôs sutis de fundo em telas largas (sem poluir leitura no celular) */}
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
         <div className="animate-bg-robot-a absolute top-[18%] left-[2%] hidden 2xl:flex flex-col items-center opacity-25 max-w-[130px]">
@@ -200,29 +213,36 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+                <div className="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
+                  <a
+                    href="#curso-ia"
+                    className="btn-glow-orange w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-secondary hover:bg-orange-deep text-white font-headline text-base shadow-[0_8px_24px_-4px_rgba(253,105,18,0.4)] font-bold"
+                  >
+                    <span>Explorar os 3 Módulos de IA</span>
+                    <GitBranch className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="#jornada"
+                    className="btn-glow-purple w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-primary font-headline text-base border border-outline-variant/60 font-bold"
+                  >
+                    <span>Conhecer Metodologia</span>
+                    <Compass className="w-5 h-5" />
+                  </a>
                   <button
                     type="button"
                     onClick={() => setWaitlistOpen(true)}
-                    className="btn-glow-orange w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-secondary hover:bg-orange-deep text-white font-headline text-base shadow-[0_8px_24px_-4px_rgba(253,105,18,0.4)] font-bold cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl border border-secondary/50 text-secondary hover:bg-secondary hover:text-white font-headline text-sm font-bold transition-colors cursor-pointer"
                   >
-                    <span>Avise-me na Próxima Turma</span>
-                    <Sparkles className="w-5 h-5" />
+                    <Sparkles className="w-4 h-4" />
+                    <span>Lista de Espera</span>
                   </button>
-                  <a
-                    href="#curso-ia"
-                    className="btn-glow-purple w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-primary font-headline text-base border border-outline-variant/60 font-bold"
-                  >
-                    <span>Explorar Módulos de IA</span>
-                    <GitBranch className="w-5 h-5" />
-                  </a>
                 </div>
 
-                {/* Quick Metrics Bar sem cursor-pointer falso */}
+                {/* Quick Metrics Bar original */}
                 <div className="grid grid-cols-3 gap-4 pt-4 w-full">
                   <div className="p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col gap-1 shadow-sm">
-                    <span className="font-headline text-xl md:text-3xl text-primary font-bold">25 vagas</span>
-                    <span className="text-xs text-on-surface-variant">Por Turma (100% Gratuita)</span>
+                    <span className="font-headline text-xl md:text-3xl text-primary font-bold">Fechadas</span>
+                    <span className="text-xs text-on-surface-variant">Vagas (25 / Turma)</span>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col gap-1 shadow-sm">
                     <span className="font-headline text-xl md:text-3xl text-secondary font-bold">32</span>
@@ -230,7 +250,7 @@ export default function App() {
                   </div>
                   <div className="p-4 rounded-2xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col gap-1 shadow-sm">
                     <span className="font-headline text-xl md:text-3xl text-purple-deep font-bold">Nov. – Mar.</span>
-                    <span className="text-xs text-on-surface-variant">Ciclo da 1ª Turma</span>
+                    <span className="text-xs text-on-surface-variant">Duração da 1ª Turma</span>
                   </div>
                 </div>
               </div>
@@ -544,6 +564,11 @@ export default function App() {
             SEÇÃO 5: SIMULADOR INTERATIVO
            ========================================== */}
         <VisualSimulator />
+
+        {/* ==========================================
+            SEÇÃO 5B: JOGO INTERATIVO DE IA
+           ========================================== */}
+        <AiGameSection onOpenWaitlist={() => setWaitlistOpen(true)} />
 
         {/* ==========================================
             SEÇÃO 6: LABORATÓRIO - AS 6 ÁREAS
